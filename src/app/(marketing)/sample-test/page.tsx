@@ -8,7 +8,7 @@ import { SampleQuiz, type SampleQuestion } from "./sample-quiz";
 export const metadata: Metadata = {
   title: "Free Sample Test - 10 Practice Questions, No Signup | Percentile Lab",
   description:
-    "Try 10 free management entrance practice questions - quant, reasoning, English and general awareness - with instant results and explanations. No signup needed.",
+    "Try 10 free management entrance practice questions - quant, reasoning and verbal ability - with instant results and a written explanation for every question. No signup needed.",
   alternates: { canonical: "/sample-test" },
 };
 
@@ -24,20 +24,29 @@ function shuffle<T>(items: T[]) {
   return a;
 }
 
+const SAMPLE_SIZE = 10;
+
+// Section names vary between tests ("Quants", "Verbal Ability & RC", ...), so
+// group them into the three areas the sample is balanced across.
+function areaOf(sectionName: string) {
+  const name = sectionName.toLowerCase();
+  if (/quant/.test(name)) return "quant";
+  if (/reason/.test(name)) return "reasoning";
+  return "verbal";
+}
+
 async function pickQuestions(): Promise<SampleQuestion[]> {
-  // Plain-text, standalone questions from free-preview tests only.
-  const pool = await prisma.question.findMany({
+  // Plain-text, standalone questions with a written explanation, from
+  // free-preview tests only. The page promises explanations, so a question
+  // without one never makes the cut.
+  const rows = await prisma.question.findMany({
     where: {
       passageId: null,
       imageUrl: null,
+      explanation: { not: null },
+      NOT: { explanation: "" },
       section: { test: { published: true, isFreePreview: true } },
     },
-    select: { id: true },
-  });
-
-  const picked = shuffle(pool).slice(0, 30).map((q) => q.id);
-  const rows = await prisma.question.findMany({
-    where: { id: { in: picked } },
     select: {
       id: true,
       text: true,
@@ -49,22 +58,44 @@ async function pickQuestions(): Promise<SampleQuestion[]> {
     },
   });
 
-  const usable = rows.filter(
-    (q) =>
+  // Sectional tests are copied once per exam, so the same question can appear
+  // several times in the pool; keep one copy of each.
+  const seen = new Set<string>();
+  const usable = shuffle(rows).filter((q) => {
+    const key = q.text.trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return (
       q.text.length <= 600 &&
-      q.options.length === 4 &&
+      q.options.length >= 4 &&
+      q.options.length <= 5 &&
       q.options.filter((o) => o.isCorrect).length === 1 &&
       q.options.every((o) => !o.imageUrl && o.text.trim().length > 0)
-  );
+    );
+  });
 
-  return shuffle(usable)
-    .slice(0, 10)
-    .map((q) => ({
-      id: q.id,
-      text: q.text,
-      sectionName: q.section.name,
-      options: q.options.map((o) => ({ id: o.id, text: o.text })),
-    }));
+  // Take questions from quant, reasoning and verbal in turn so every set is
+  // a mix, falling back to whatever is left if one area runs short.
+  const byArea = new Map<string, typeof usable>();
+  for (const q of usable) {
+    const area = areaOf(q.section.name);
+    byArea.set(area, [...(byArea.get(area) ?? []), q]);
+  }
+  const queues = [...byArea.values()];
+  const picked: typeof usable = [];
+  while (picked.length < SAMPLE_SIZE && queues.some((queue) => queue.length > 0)) {
+    for (const queue of queues) {
+      const next = queue.shift();
+      if (next && picked.length < SAMPLE_SIZE) picked.push(next);
+    }
+  }
+
+  return shuffle(picked).map((q) => ({
+    id: q.id,
+    text: q.text,
+    sectionName: q.section.name,
+    options: q.options.map((o) => ({ id: o.id, text: o.text })),
+  }));
 }
 
 export default async function SampleTestPage() {
@@ -80,8 +111,8 @@ export default async function SampleTestPage() {
       </h1>
       <p className="mt-3 text-brand-ink/70">
         A quick taste of the practice on Percentile Lab: 10 questions drawn from
-        our free mock tests across quant, reasoning, English and general
-        awareness. Submit to see your score, the correct answers and
+        our free tests across quant, reasoning and verbal ability, each with a
+        written explanation. Submit to see your score, the correct answers and
         explanations. You get a fresh set every time you reload.
       </p>
 

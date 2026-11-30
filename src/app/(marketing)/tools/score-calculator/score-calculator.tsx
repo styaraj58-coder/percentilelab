@@ -27,7 +27,7 @@ const RULES: Rule[] = [
   {
     slug: "cat",
     name: "CAT",
-    total: 66,
+    total: 68,
     approxTotal: true,
     scheme: "+3 per correct answer, -1 per wrong MCQ, no negative marking on TITA",
     groups: [
@@ -38,7 +38,7 @@ const RULES: Rule[] = [
   {
     slug: "mat",
     name: "MAT",
-    total: 200,
+    total: 150,
     scheme: "+1 per correct answer, -0.25 per wrong answer",
     groups: [{ key: "all", label: "Questions", correctMarks: 1, wrongMarks: 0.25 }],
   },

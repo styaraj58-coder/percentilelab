@@ -57,7 +57,7 @@ export default async function ExamLandingPage({ params }: Props) {
       select: { slug: true, title: true },
     }),
   ]);
-  const summary = summariseTests(allTests, targetExam);
+  const summary = summariseTests(allTests, targetExam, exam.pattern);
   const faqs = buildExamFaqs(exam, name, summary.total > 0);
 
   // The answer a student came for, before the long detail below.
@@ -133,16 +133,26 @@ export default async function ExamLandingPage({ params }: Props) {
               {summary.total} {summary.total === 1 ? "test" : "tests"} live
               {summary.fullLength > 0 ? `: ${summary.fullLength} full-length` : ""}
               {summary.sectional > 0
-                ? `${summary.fullLength > 0 ? " and " : ": "}${summary.sectional} sectional`
+                ? `${summary.fullLength > 0 ? (summary.diagnostic > 0 ? ", " : " and ") : ": "}${summary.sectional} sectional`
+                : ""}
+              {summary.diagnostic > 0
+                ? `${summary.fullLength + summary.sectional > 0 ? " and " : ": "}${summary.diagnostic} diagnostic`
                 : ""}
               {summary.free > 0 ? `, ${summary.free} of them free to start.` : "."}
             </p>
             <p className="mt-3 max-w-2xl text-sm text-brand-ink/70">
-              Full-length mocks follow the real {name} format
-              ({exam.pattern.totalQuestions} in {exam.pattern.duration};{" "}
-              {exam.pattern.markingScheme.toLowerCase()}). The tests themselves
-              are taken inside your student portal - register, choose{" "}
-              {targetExam} as your exam, and they are listed there.
+              {summary.fullLength > 0 && summary.onCurrentPattern === summary.fullLength
+                ? `Full-length mocks follow the current ${name} format (${exam.pattern.totalQuestions} in ${exam.pattern.duration}). `
+                : summary.fullLength > 0
+                  ? `The current ${name} format is ${exam.pattern.totalQuestions} in ${exam.pattern.duration}. ${
+                      summary.onCurrentPattern > 0
+                        ? `${summary.onCurrentPattern} of the ${summary.fullLength} full-length mocks follow it; the others use a different question count or time limit. `
+                        : `The full-length mocks here use a different question count or time limit, so they are good practice but are not timed exactly like the real paper. `
+                    }`
+                  : ""}
+              The tests themselves are taken inside your student portal -
+              register, choose {targetExam} as your exam, and they are listed
+              there.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link

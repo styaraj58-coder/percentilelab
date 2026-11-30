@@ -28,6 +28,17 @@ export function isSectionalTest(title: string) {
   return /sectional/i.test(title);
 }
 
+// Short diagnostic papers are neither full-length mocks nor sectionals.
+export function isDiagnosticTest(title: string) {
+  return /diagnostic/i.test(title);
+}
+
+export function countTestsByType(tests: { title: string }[]) {
+  const sectional = tests.filter((t) => isSectionalTest(t.title)).length;
+  const diagnostic = tests.filter((t) => !isSectionalTest(t.title) && isDiagnosticTest(t.title)).length;
+  return { fullLength: tests.length - sectional - diagnostic, sectional, diagnostic };
+}
+
 // The same sectional paper is stored once per exam, titled "<exam> Verbal
 // Ability Sectional Test 01" (the MBA CET copy has no prefix). Stripping the
 // prefix gives the key that groups those copies.
@@ -58,16 +69,39 @@ export function testsForStudent<T extends { title: string; targetExam: string }>
 
 // What the public site says about an exam's tests: counts only, never the
 // individual tests - those are listed and started inside the student portal.
+// The leading number of a pattern string such as "150 MCQs (five options
+// each)" or "120 minutes (40 minutes per section)".
+function leadingNumber(text: string) {
+  const match = text.match(/\d+/);
+  return match ? Number(match[0]) : null;
+}
+
 export function summariseTests(
-  tests: { targetExam: string; isFreePreview: boolean; sections: unknown[] }[],
-  targetExam: string
+  tests: {
+    title: string;
+    targetExam: string;
+    isFreePreview: boolean;
+    durationMinutes: number;
+    sections: { _count: { questions: number } }[];
+  }[],
+  targetExam: string,
+  // The exam's current pattern, to tell which full-length mocks match it.
+  pattern?: { totalQuestions: string; duration: string }
 ) {
   const forExam = tests.filter((t) => t.targetExam === targetExam);
-  const sectional = forExam.filter((t) => t.sections.length === 1).length;
+  const counts = countTestsByType(forExam);
+  const fullLengthTests = forExam.filter((t) => !isSectionalTest(t.title) && !isDiagnosticTest(t.title));
+  const questions = pattern ? leadingNumber(pattern.totalQuestions) : null;
+  const minutes = pattern ? leadingNumber(pattern.duration) : null;
+  const onCurrentPattern = fullLengthTests.filter(
+    (t) =>
+      t.sections.reduce((sum, s) => sum + s._count.questions, 0) === questions &&
+      t.durationMinutes === minutes
+  ).length;
   return {
     total: forExam.length,
-    sectional,
-    fullLength: forExam.length - sectional,
+    ...counts,
+    onCurrentPattern,
     free: forExam.filter((t) => t.isFreePreview).length,
   };
 }

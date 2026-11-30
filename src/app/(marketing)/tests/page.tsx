@@ -106,6 +106,7 @@ export default async function TestsPage() {
                   {summary.total === 1 ? "test" : "tests"}
                   {summary.fullLength > 0 && ` · ${summary.fullLength} full-length`}
                   {summary.sectional > 0 && ` · ${summary.sectional} sectional`}
+                  {summary.diagnostic > 0 && ` · ${summary.diagnostic} diagnostic`}
                   {summary.free > 0 && ` · ${summary.free} free to start`}
                 </p>
               ) : (
@@ -114,7 +115,10 @@ export default async function TestsPage() {
                 </p>
               )}
 
-              <dl className="mt-4 space-y-1.5 text-sm">
+              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-brand-ink/50">
+                Current {exam.shortName} exam pattern
+              </p>
+              <dl className="mt-2 space-y-1.5 text-sm">
                 <div className="flex gap-2">
                   <dt className="w-24 shrink-0 text-brand-ink/50">Duration</dt>
                   <dd className="text-brand-ink/80">{exam.pattern.duration}</dd>

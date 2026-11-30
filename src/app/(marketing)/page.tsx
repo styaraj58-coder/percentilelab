@@ -9,14 +9,14 @@ import { Testimonials } from "@/components/testimonials";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { exams } from "@/lib/exam-data";
 import { prisma } from "@/lib/prisma";
-import { getPublishedTests } from "@/lib/tests-data";
+import { countTestsByType, getPublishedTests } from "@/lib/tests-data";
 import { getTestimonials } from "@/lib/testimonials-data";
 
 const features: { title: string; id?: string; description: string; icon: React.ReactNode }[] = [
   {
     title: "Full-length MBA entrance exam mocks",
     description:
-      "Sectional MCQ tests covering Quant, Verbal, Logical Reasoning, and General Awareness - built the way CAT, MAH-CET, and every other MBA entrance exam is actually structured.",
+      "Full-length mocks and short sectional tests in Quant, Verbal and Logical Reasoning, taken under a live timer just like exam day.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="h-5 w-5">
         <path strokeLinecap="round" strokeLinejoin="round" d="M6 3.5h9l3 3v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z" />
@@ -183,6 +183,13 @@ export default async function HomePage() {
     prisma.user.count({ where: { role: "STUDENT" } }),
   ]);
 
+  const testCounts = countTestsByType(tests);
+  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  const otherTests = [
+    testCounts.sectional > 0 ? plural(testCounts.sectional, "sectional test", "sectional tests") : null,
+    testCounts.diagnostic > 0 ? plural(testCounts.diagnostic, "diagnostic test", "diagnostic tests") : null,
+  ].filter(Boolean);
+
   const heroHighlights = [
     {
       ...heroHighlightsBase[0],
@@ -191,8 +198,8 @@ export default async function HomePage() {
     },
     {
       ...heroHighlightsBase[1],
-      value: tests.length,
-      text: ` mock ${tests.length === 1 ? "test" : "tests"} live now.`,
+      value: testCounts.fullLength,
+      text: ` full-length ${testCounts.fullLength === 1 ? "mock" : "mocks"}${otherTests.length ? `, plus ${otherTests.join(" and ")}` : ""}, live now.`,
     },
     {
       ...heroHighlightsBase[2],
@@ -225,8 +232,8 @@ export default async function HomePage() {
     roundedQuestions > 0
       ? { value: <AnimatedCounter value={roundedQuestions} suffix="+" />, label: "Practice questions" }
       : { value: <AnimatedCounter value={practiceQuestions} />, label: "Practice questions" },
-    { value: <AnimatedCounter value={tests.length} />, label: tests.length === 1 ? "Full-length mock" : "Full-length mocks" },
-    { value: "Free", label: "To start" },
+    { value: <AnimatedCounter value={testCounts.fullLength} />, label: testCounts.fullLength === 1 ? "Full-length mock" : "Full-length mocks" },
+    { value: <AnimatedCounter value={testCounts.sectional} />, label: testCounts.sectional === 1 ? "Sectional test" : "Sectional tests" },
     studentCount >= STUDENT_STAT_MIN
       ? { value: <AnimatedCounter value={roundedStudents} suffix="+" />, label: "Students registered" }
       : lastUpdated

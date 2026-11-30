@@ -124,13 +124,13 @@ export const exams: ExamInfo[] = [
       "CAT is India's most competitive MBA entrance exam, used for admission to the IIMs and accepted by hundreds of other B-schools. It tests data interpretation and logical reasoning as a standalone section, alongside quant and verbal, under strict sectional time limits - you can't borrow time from one section to finish another.",
     pattern: {
       mode: "Computer-based test (CBT), sectional timing enforced",
-      duration: "~120 minutes (individual sectional time limits apply)",
-      totalQuestions: "~66 questions (MCQ + Type-In-The-Answer/TITA)",
+      duration: "120 minutes (40 minutes per section)",
+      totalQuestions: "68 questions (MCQ + Type-In-The-Answer/TITA)",
       markingScheme: "+3 for correct, -1 for wrong MCQ answers, no negative marking on TITA",
       sections: [
-        { name: "Verbal Ability & Reading Comprehension (VARC)", questions: "~24 questions" },
-        { name: "Data Interpretation & Logical Reasoning (DILR)", questions: "~20 questions" },
-        { name: "Quantitative Ability (QA)", questions: "~22 questions" },
+        { name: "Verbal Ability & Reading Comprehension (VARC)", questions: "24 questions" },
+        { name: "Data Interpretation & Logical Reasoning (DILR)", questions: "22 questions" },
+        { name: "Quantitative Ability (QA)", questions: "22 questions" },
       ],
     },
     syllabus: [
@@ -191,18 +191,18 @@ export const exams: ExamInfo[] = [
     fullName: "Management Aptitude Test",
     conductedBy: "All India Management Association (AIMA)",
     about:
-      "MAT is unique for running four times a year and offering both a paper-based and computer-based mode, making it a flexible option accepted by a wide range of B-schools. It closely mirrors the classic five-section MBA aptitude format.",
+      "MAT is unique for running four times a year and offering both a paper-based and computer-based mode, making it a flexible option accepted by a wide range of B-schools. Since May 2024 it has used a shorter format: 150 questions in 120 minutes across five sections of 30 questions each.",
     pattern: {
-      mode: "Paper-based (PBT), Computer-based (CBT), or Internet-based (IBT) - candidate's choice",
-      duration: "150 minutes",
-      totalQuestions: "200 questions",
+      mode: "Paper-based (PBT) or computer-based (CBT) - candidate's choice, or both",
+      duration: "120 minutes",
+      totalQuestions: "150 questions",
       markingScheme: "+1 for correct, -0.25 for wrong answer",
       sections: [
-        { name: "Language Comprehension", questions: "40 questions" },
-        { name: "Mathematical Skills", questions: "40 questions" },
-        { name: "Data Analysis & Sufficiency", questions: "40 questions" },
-        { name: "Intelligence & Critical Reasoning", questions: "40 questions" },
-        { name: "Indian & Global Environment", questions: "40 questions", detail: "General knowledge, usually not counted toward composite score" },
+        { name: "Language Comprehension", questions: "30 questions" },
+        { name: "Intelligence & Critical Reasoning", questions: "30 questions" },
+        { name: "Mathematical Skills", questions: "30 questions" },
+        { name: "Data Analysis & Sufficiency", questions: "30 questions" },
+        { name: "Economic & Business Environment", questions: "30 questions", detail: "General awareness of business and the economy" },
       ],
     },
     syllabus: [
@@ -223,8 +223,8 @@ export const exams: ExamInfo[] = [
         topics: ["Puzzles and arrangements", "Coding-decoding", "Critical reasoning", "Syllogisms"],
       },
       {
-        category: "Indian & Global Environment",
-        topics: ["Current affairs", "Static general knowledge", "Business and economy news"],
+        category: "Economic & Business Environment",
+        topics: ["Current affairs", "Business and economy news", "Static general knowledge"],
       },
     ],
     topColleges: [
