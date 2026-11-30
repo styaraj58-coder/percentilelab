@@ -8,15 +8,19 @@ import { loginAction } from "./actions";
 export function LoginForm({
   registered,
   reset,
+  next,
 }: {
   registered: boolean;
   reset?: boolean;
+  // Where to go after signing in; checked again on the server.
+  next?: string;
 }) {
   const [state, formAction, pending] = useActionState(loginAction, undefined);
   const [showPassword, setShowPassword] = useState(false);
 
   return (
     <form action={formAction} className="space-y-4">
+      {next && <input type="hidden" name="next" value={next} />}
       {registered && (
         <p className="rounded-md bg-brand-cream px-4 py-3 text-sm text-brand-navy">
           Account created - sign in below.

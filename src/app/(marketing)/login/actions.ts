@@ -6,6 +6,11 @@ import { signIn } from "@/auth";
 
 export type LoginState = { error?: string } | undefined;
 
+// Only paths on this site, never "//other-site.com" or a full URL.
+function safeNextPath(value: FormDataEntryValue | null) {
+  return typeof value === "string" && /^\/(?![/\\])/.test(value) ? value : null;
+}
+
 export async function loginAction(
   _prevState: LoginState,
   formData: FormData
@@ -14,7 +19,7 @@ export async function loginAction(
     await signIn("credentials", {
       email: formData.get("email"),
       password: formData.get("password"),
-      redirectTo: "/post-login",
+      redirectTo: safeNextPath(formData.get("next")) ?? "/post-login",
     });
     return undefined;
   } catch (error) {

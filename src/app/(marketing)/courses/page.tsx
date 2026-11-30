@@ -4,7 +4,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { Testimonials } from "@/components/testimonials";
 import { exams } from "@/lib/exam-data";
-import { coursePrices, formatPrice, freeAccountFeatures, testSeries } from "@/lib/plans";
+import { courseIncludes, coursePrices, formatPrice, freeAccountFeatures, testSeries } from "@/lib/plans";
 import { EXAM_TARGET_EXAM } from "@/lib/site";
 import { getPublishedTests } from "@/lib/tests-data";
 import { getTestimonials } from "@/lib/testimonials-data";
@@ -15,15 +15,6 @@ export const metadata: Metadata = {
     "Exam-specific prep courses for MAH-CET, CAT, MAT, ATMA and UG BMS CET with prices, plus a Test Series - live lectures, recordings, full-length mocks, sectional tests and doubt solving.",
   alternates: { canonical: "/courses" },
 };
-
-const included = [
-  "Live lectures",
-  "Recordings of every session",
-  "15+ full-length mocks",
-  "20+ sectional tests",
-  "Personalized doubt solving",
-  "Percentile and section-wise analysis",
-];
 
 function joinList(items: string[]) {
   if (items.length <= 1) return items.join("");
@@ -115,8 +106,9 @@ export default async function CoursesPage() {
           Prep built around your exam
         </h1>
         <p className="mt-3 max-w-2xl text-brand-ink/70">
-          Every course is built around the real exam&apos;s sections and duration,
-          so practice feels like the actual test.
+          Every course is built around your exam&apos;s sections and syllabus.
+          Open a course to see the batch details, what is included and how to
+          enrol.
         </p>
       </div>
 
@@ -149,7 +141,7 @@ export default async function CoursesPage() {
               What you get
             </p>
             <ul className="mt-3 space-y-2 text-sm">
-              {included.map((item) => (
+              {courseIncludes.map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <span className="text-brand-gold">✓</span>
                   <span className="text-brand-ink/80">{item}</span>
@@ -158,26 +150,11 @@ export default async function CoursesPage() {
             </ul>
 
             <div className="mt-auto grid grid-cols-2 gap-3 pt-6">
-              {coursePrices[exam.slug] != null ? (
-                <Link
-                  href="/register"
-                  className="flex items-center justify-center whitespace-nowrap rounded-md border border-brand-navy bg-brand-navy px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-light"
-                >
-                  Register now
-                </Link>
-              ) : (
-                <span
-                  aria-disabled="true"
-                  className="flex cursor-not-allowed items-center justify-center whitespace-nowrap rounded-md border border-black/10 bg-black/5 px-3 py-2.5 text-sm font-semibold text-brand-ink/40"
-                >
-                  Register now
-                </span>
-              )}
               <Link
-                href={`/exams/${exam.slug}`}
-                className="flex items-center justify-center whitespace-nowrap rounded-md border border-brand-navy/20 px-3 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-cream"
+                href={`/courses/${exam.slug}`}
+                className="col-span-2 flex items-center justify-center whitespace-nowrap rounded-md border border-brand-navy bg-brand-navy px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-light"
               >
-                More info
+                View course details
               </Link>
             </div>
           </div>
@@ -206,16 +183,10 @@ export default async function CoursesPage() {
 
           <div className="mt-auto grid grid-cols-2 gap-3 pt-6">
             <Link
-              href="/register"
-              className="flex items-center justify-center whitespace-nowrap rounded-md bg-brand-gold px-3 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-gold-light"
+              href="/test-series"
+              className="col-span-2 flex items-center justify-center whitespace-nowrap rounded-md bg-brand-gold px-3 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-gold-light"
             >
-              Register now
-            </Link>
-            <Link
-              href="/tests"
-              className="flex items-center justify-center whitespace-nowrap rounded-md border border-white/25 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Test details
+              View test series
             </Link>
           </div>
         </div>

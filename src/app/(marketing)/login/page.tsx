@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Log in | Percentile Lab" };
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ registered?: string; reset?: string }>;
+  searchParams: Promise<{ registered?: string; reset?: string; next?: string }>;
 }) {
   const params = await searchParams;
 
@@ -22,6 +22,7 @@ export default async function LoginPage({
         <LoginForm
           registered={params.registered === "1"}
           reset={params.reset === "1"}
+          next={params.next}
         />
       </div>
     </div>

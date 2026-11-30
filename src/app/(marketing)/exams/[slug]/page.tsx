@@ -242,8 +242,11 @@ export default async function ExamLandingPage({ params }: Props) {
             Read: {post.title} &rarr;
           </Link>
         ))}
-        <Link href="/courses" className="font-semibold text-brand-navy hover:text-brand-gold">
-          Courses &amp; pricing &rarr;
+        <Link href={`/courses/${exam.slug}`} className="font-semibold text-brand-navy hover:text-brand-gold">
+          {name} course &rarr;
+        </Link>
+        <Link href={`/test-series/${exam.slug}`} className="font-semibold text-brand-navy hover:text-brand-gold">
+          {name} test series &rarr;
         </Link>
       </div>
     </div>

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 
+import { examDisplayName, exams } from "@/lib/exam-data";
+import { isPlanKind, planName } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
 import { registerSchema } from "@/lib/validation";
 import { sendNewStudentNotification } from "@/lib/email";
@@ -44,7 +46,13 @@ export async function POST(request: Request) {
     },
   });
 
-  await sendNewStudentNotification({ name, email, phone, college, course, targetExam });
+  // The course or test series the student picked before signing up, if any.
+  const interest = body?.interest;
+  const interestExam = exams.find((e) => e.slug === interest?.exam);
+  const signedUpFor =
+    interestExam && isPlanKind(interest?.plan) ? planName(interest.plan, examDisplayName(interestExam)) : undefined;
+
+  await sendNewStudentNotification({ name, email, phone, college, course, targetExam, signedUpFor });
 
   return NextResponse.json({ ok: true });
 }

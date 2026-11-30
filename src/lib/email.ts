@@ -11,6 +11,7 @@ export async function sendNewStudentNotification(student: {
   college: string;
   course: string;
   targetExam: string;
+  signedUpFor?: string;
 }) {
   const notifyEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
   if (!resend || !notifyEmail) {
@@ -35,6 +36,7 @@ export async function sendNewStudentNotification(student: {
         `College: ${student.college}`,
         `Course: ${student.course}`,
         `Target exam: ${student.targetExam}`,
+        ...(student.signedUpFor ? [`Came from: ${student.signedUpFor} page (may want to enrol)`] : []),
         `Signed up: ${new Date().toLocaleString()}`,
       ].join("\n"),
     });

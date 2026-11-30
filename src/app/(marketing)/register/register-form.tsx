@@ -4,12 +4,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
+import type { PlanKind } from "@/lib/plans";
 import { MBA_ENTRANCE_EXAMS } from "@/lib/validation";
 
 const inputClass =
   "mt-1 w-full rounded-md border border-black/10 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none focus:ring-1 focus:ring-brand-navy";
 
-export function RegisterForm() {
+export function RegisterForm({
+  defaultTargetExam,
+  selected,
+}: {
+  defaultTargetExam?: string;
+  selected?: { plan: PlanKind; examSlug: string; label: string; returnTo: string } | null;
+}) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -38,6 +45,7 @@ export function RegisterForm() {
       college: formData.get("college"),
       course: formData.get("course"),
       targetExam: formData.get("targetExam"),
+      ...(selected ? { interest: { plan: selected.plan, exam: selected.examSlug } } : {}),
     };
 
     try {
@@ -54,7 +62,11 @@ export function RegisterForm() {
         return;
       }
 
-      router.push("/login?registered=1");
+      router.push(
+        selected
+          ? `/login?registered=1&next=${encodeURIComponent(selected.returnTo)}`
+          : "/login?registered=1"
+      );
     } catch {
       setError("Something went wrong. Please try again.");
       setPending(false);
@@ -142,7 +154,7 @@ export function RegisterForm() {
         <label htmlFor="targetExam" className="block text-sm font-medium text-brand-ink">
           MBA entrance exam
         </label>
-        <select id="targetExam" name="targetExam" required defaultValue="" className={inputClass}>
+        <select id="targetExam" name="targetExam" required defaultValue={defaultTargetExam ?? ""} className={inputClass}>
           <option value="" disabled>
             Select an exam
           </option>
