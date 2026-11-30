@@ -61,12 +61,17 @@ export default async function ExamLandingPage({ params }: Props) {
   const faqs = buildExamFaqs(exam, name, summary.total > 0);
 
   // The answer a student came for, before the long detail below.
-  const examDay = exam.tentativeDates.find((d) => /exam day|test windows/i.test(d.label));
+  const examDays = exam.tentativeDates.filter((d) => /exam day|test windows/i.test(d.label));
+  const examDay = examDays[0];
   const glance = [
     { label: "Questions", value: exam.pattern.totalQuestions },
     { label: "Duration", value: exam.pattern.duration },
     { label: "Marking", value: exam.pattern.markingScheme },
-    ...(examDay ? [{ label: examDay.label === "Exam day" ? "Usual exam time" : examDay.label, value: examDay.window }] : []),
+    ...(exam.datesAnnouncement && examDays.length
+      ? [{ label: "Exam dates", value: examDays.map((d) => d.window).join(" and ") }]
+      : examDay
+        ? [{ label: examDay.label === "Exam day" ? "Usual exam time" : examDay.label, value: examDay.window }]
+        : []),
   ];
 
   return (

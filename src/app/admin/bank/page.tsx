@@ -7,15 +7,15 @@ import { getBankOverview } from "./actions";
 
 export const metadata: Metadata = { title: "Question bank | Percentile Lab" };
 
-// Target bank sizes per the Percentile Lab question-bank blueprint (for a
-// 200-question mock at 5-10x coverage). Shown as a progress reference only —
+// Target bank sizes for 10x coverage of the 2027 MBA CET mock (150 questions:
+// 60 LR / 10 AR / 40 QA / 40 VARC). Shown as a progress reference only —
 // generation works fine below these numbers, just with fewer distinct mocks
 // before questions start running out.
 const SECTION_TARGETS: Record<(typeof BANK_SECTIONS)[number], number> = {
-  "Logical Reasoning": 750,
-  "Abstract Reasoning": 250,
-  "Quantitative Aptitude": 500,
-  "Verbal Ability & RC": 500,
+  "Logical Reasoning": 600,
+  "Abstract Reasoning": 100,
+  "Quantitative Aptitude": 400,
+  "Verbal Ability & RC": 400,
 };
 
 export default async function BankOverviewPage() {

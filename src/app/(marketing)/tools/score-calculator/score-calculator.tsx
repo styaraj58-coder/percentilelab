@@ -20,7 +20,7 @@ const RULES: Rule[] = [
   {
     slug: "mah-cet",
     name: "MAH-CET (MBA/MMS)",
-    total: 200,
+    total: 150,
     scheme: "+1 per correct answer, no negative marking",
     groups: [{ key: "all", label: "Questions", correctMarks: 1, wrongMarks: 0 }],
   },

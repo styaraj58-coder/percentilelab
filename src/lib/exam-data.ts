@@ -34,6 +34,9 @@ export type ExamInfo = {
   syllabus: SyllabusGroup[];
   topColleges: string[];
   tentativeDates: TentativeDate[];
+  // Set once the conducting body has announced this cycle's dates; the page
+  // then shows them as announced dates instead of typical windows.
+  datesAnnouncement?: string;
 };
 
 export const exams: ExamInfo[] = [
@@ -41,20 +44,20 @@ export const exams: ExamInfo[] = [
     slug: "mah-cet",
     shortName: "MAH-CET",
     seoName: "MBA CET (MAH-CET)",
-    fullName: "Maharashtra Common Entrance Test (MBA/MMS)",
+    fullName: "Maharashtra Common Entrance Test (MBA/MMS/PGDM/PGCM)",
     conductedBy: "State CET Cell, Maharashtra",
     about:
-      "MAH-CET (MBA/MMS) is the state-level entrance test for admission to MBA/MMS programs at management institutes across Maharashtra, including the Jamnalal Bajaj Institute, Sydenham, and PUMBA. It's a computer-based test built around speed and accuracy across four sections, with no negative marking - which changes the risk calculus compared to national exams like CAT.",
+      "MAH-CET (MBA/MMS) is the state-level entrance test for admission to MBA/MMS programs at management institutes across Maharashtra, including the Jamnalal Bajaj Institute, Sydenham, and PUMBA. From 2027 the same test also covers PGDM and PGCM admissions, and it has been shortened to 150 questions in 120 minutes (down from 200 questions in 150 minutes). It's a computer-based test built around speed and accuracy across four sections, with no negative marking - which changes the risk calculus compared to national exams like CAT.",
     pattern: {
-      mode: "Computer-based test (CBT)",
-      duration: "150 minutes",
-      totalQuestions: "200 MCQs",
-      markingScheme: "+1 per correct answer, no negative marking",
+      mode: "Computer-based test (CBT), English only",
+      duration: "120 minutes",
+      totalQuestions: "150 MCQs (five options each)",
+      markingScheme: "+1 per correct answer (150 marks in all), no negative marking",
       sections: [
-        { name: "Logical Reasoning", questions: "75 questions", detail: "Largest section by weight" },
-        { name: "Abstract Reasoning", questions: "25 questions" },
-        { name: "Quantitative Aptitude", questions: "50 questions" },
-        { name: "Verbal Ability / Reading Comprehension", questions: "50 questions" },
+        { name: "Logical Reasoning", questions: "60 questions", detail: "Largest section by weight" },
+        { name: "Abstract Reasoning", questions: "10 questions" },
+        { name: "Quantitative Aptitude", questions: "40 questions" },
+        { name: "Verbal Ability / Reading Comprehension", questions: "40 questions" },
       ],
     },
     syllabus: [
@@ -104,11 +107,13 @@ export const exams: ExamInfo[] = [
       "Government College of Engineering, Amravati (Dept. of Management)",
     ],
     tentativeDates: [
-      { label: "Registration opens", window: "Early January" },
-      { label: "Registration closes", window: "Mid-February" },
-      { label: "Exam day", window: "Mid-to-late March" },
-      { label: "Result", window: "April" },
+      { label: "Exam day - attempt 1 (compulsory)", window: "28-30 January 2027" },
+      { label: "Exam day - attempt 2 (optional)", window: "1-3 April 2027" },
+      { label: "Which score counts", window: "If you take both attempts, the one with the higher percentile is used for admission" },
+      { label: "Registration", window: "Dates not announced yet - watch cetcell.mahacet.org" },
     ],
+    datesAnnouncement:
+      "Announced by the State CET Cell, Maharashtra, in its press release of 16 November 2026. The CET Cell calls this schedule provisional, so check cetcell.mahacet.org for the final timetable.",
   },
   {
     slug: "cat",
@@ -374,11 +379,13 @@ export const exams: ExamInfo[] = [
       "VES College of Arts, Science and Commerce, Mumbai",
     ],
     tentativeDates: [
-      { label: "Registration opens", window: "Mid-January" },
-      { label: "Registration closes", window: "Mid-March" },
-      { label: "Exam day", window: "Late April" },
-      { label: "Result", window: "May" },
+      { label: "Exam day - attempt 1 (compulsory)", window: "28-30 April 2027" },
+      { label: "Exam day - attempt 2 (optional)", window: "27-28 May 2027" },
+      { label: "Which score counts", window: "If you take both attempts, the one with the higher percentile is used for admission" },
+      { label: "Registration", window: "Dates not announced yet - watch cetcell.mahacet.org" },
     ],
+    datesAnnouncement:
+      "Announced by the State CET Cell, Maharashtra, in its press release of 16 November 2026 (common dates for the BBA/BMS/BCA/BBM/BHMCT CET). The CET Cell calls this schedule provisional, so check cetcell.mahacet.org for the final timetable.",
   },
 ];
 

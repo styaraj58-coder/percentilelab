@@ -7,19 +7,19 @@ import { BANK_SECTIONS, MBA_ENTRANCE_EXAMS } from "@/lib/validation";
 
 import { generateMock, type GenerateMockState } from "../actions";
 
-// Full-Length MBA CET Mock defaults from the question-bank blueprint (200
-// questions total: 75 LR / 25 AR / 50 QA / 50 VARC).
+// Full-Length MBA CET Mock defaults from the 2027 pattern (150 questions in
+// 120 minutes: 60 LR / 10 AR / 40 QA / 40 VARC).
 const DEFAULT_COUNTS: Record<(typeof BANK_SECTIONS)[number], number> = {
-  "Logical Reasoning": 75,
-  "Abstract Reasoning": 25,
-  "Quantitative Aptitude": 50,
-  "Verbal Ability & RC": 50,
+  "Logical Reasoning": 60,
+  "Abstract Reasoning": 10,
+  "Quantitative Aptitude": 40,
+  "Verbal Ability & RC": 40,
 };
 
 export function GenerateMockForm() {
   const [title, setTitle] = useState("");
   const [targetExam, setTargetExam] = useState<string>("MH-CET (MBA)");
-  const [durationMinutes, setDurationMinutes] = useState(150);
+  const [durationMinutes, setDurationMinutes] = useState(120);
   const [published, setPublished] = useState(false);
   const [isFreePreview, setIsFreePreview] = useState(false);
   const [counts, setCounts] = useState(DEFAULT_COUNTS);

@@ -33,10 +33,15 @@ export function buildExamFaqs(exam: ExamInfo, name: string, hasMockTests: boolea
       question: `What is the ${name} syllabus?`,
       answer: `The ${name} syllabus covers ${joinList(categories)}. The topics under each area are listed in the syllabus section above.`,
     },
-    {
-      question: `When is ${name} usually held?`,
-      answer: `Based on past cycles, the typical windows are: ${exact.join("; ")}. These are tentative, not confirmed dates - always check the official ${exam.shortName} website for the current year.`,
-    },
+    exam.datesAnnouncement
+      ? {
+          question: `When is ${name} held?`,
+          answer: `${exam.tentativeDates.map((d) => `${d.label}: ${d.window}.`).join(" ")} ${exam.datesAnnouncement}`,
+        }
+      : {
+          question: `When is ${name} usually held?`,
+          answer: `Based on past cycles, the typical windows are: ${exact.join("; ")}. These are tentative, not confirmed dates - always check the official ${exam.shortName} website for the current year.`,
+        },
     {
       question: `Which colleges accept ${name} scores?`,
       answer: `Top colleges accepting ${name} include ${colleges}. The full list is shown above.`,

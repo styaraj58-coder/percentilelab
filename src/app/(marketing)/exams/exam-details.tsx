@@ -131,7 +131,7 @@ export function ExamDetails({ exam }: { exam: ExamInfo }) {
 
         <div>
           <h3 className="text-lg font-semibold text-brand-navy">
-            Tentative exam dates
+            {exam.datesAnnouncement ? "Exam dates" : "Tentative exam dates"}
           </h3>
           <div className="mt-4 rounded-xl border border-black/5 bg-white p-5">
             <ul className="space-y-4">
@@ -147,15 +147,22 @@ export function ExamDetails({ exam }: { exam: ExamInfo }) {
                 </li>
               ))}
             </ul>
+            {exam.datesAnnouncement && (
+              <p className="mt-4 border-t border-black/5 pt-4 text-xs text-brand-ink/60">
+                {exam.datesAnnouncement}
+              </p>
+            )}
           </div>
         </div>
       </div>
 
       <p className="mt-10 text-xs text-brand-ink/50">
         Exam patterns, syllabi, accepting colleges, and dates are set by
-        each conducting body and can change from year to year - dates
-        above are typical tentative windows based on past cycles, not
-        confirmed for the upcoming exam. This page is a study reference.
+        each conducting body and can change from year to year -{" "}
+        {exam.datesAnnouncement
+          ? "the dates above are as announced, and the conducting body can still revise them."
+          : "dates above are typical tentative windows based on past cycles, not confirmed for the upcoming exam."}{" "}
+        This page is a study reference.
         Always confirm current-year details on the official exam website
         before you plan your prep.
       </p>
