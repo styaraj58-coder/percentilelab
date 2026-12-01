@@ -1,7 +1,26 @@
 import Link from "next/link";
 
-import { exams } from "@/lib/exam-data";
+import { examDisplayName, postgraduateExams, undergraduateExams } from "@/lib/exam-data";
 import { SITE_LINKEDIN } from "@/lib/site";
+
+const linkClass = "inline-block py-1 hover:text-brand-gold";
+
+const prepareLinks = [
+  { href: "/courses", label: "Courses" },
+  { href: "/test-series", label: "Test series" },
+  { href: "/tests", label: "Mock tests" },
+  { href: "/sample-test", label: "10 free questions" },
+  { href: "/practice-questions", label: "Practice questions" },
+  { href: "/tools/score-calculator", label: "Score calculator" },
+  { href: "/resources", label: "Free prep" },
+];
+
+const companyLinks = [
+  { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
+  { href: "/login", label: "Log in" },
+  { href: "/register", label: "Create an account" },
+];
 
 export function SiteFooter() {
   return (
@@ -19,82 +38,55 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-white">Explore</p>
-            <ul className="mt-3 space-y-0.5 text-sm">
-              <li>
-                <Link href="/" className="inline-block py-1 hover:text-brand-gold">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="inline-block py-1 hover:text-brand-gold">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/courses" className="inline-block py-1 hover:text-brand-gold">
-                  Courses
-                </Link>
-              </li>
-              <li>
-                <Link href="/tests" className="inline-block py-1 hover:text-brand-gold">
-                  Tests
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="inline-block py-1 hover:text-brand-gold">
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/resources" className="inline-block py-1 hover:text-brand-gold">
-                  Resources
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
             <p className="text-sm font-semibold text-white">Exams</p>
             <ul className="mt-3 space-y-0.5 text-sm">
-              {exams.map((exam) => (
+              {postgraduateExams.map((exam) => (
                 <li key={exam.slug}>
-                  <Link href={`/exams/${exam.slug}`} className="inline-block py-1 hover:text-brand-gold">
-                    {exam.shortName}
+                  <Link href={`/exams/${exam.slug}`} className={linkClass}>
+                    {examDisplayName(exam)}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/tools/score-calculator" className="inline-block py-1 hover:text-brand-gold">
-                  Score Calculator
-                </Link>
-              </li>
-              <li>
-                <Link href="/sample-test" className="inline-block py-1 hover:text-brand-gold">
-                  Free Sample Test
-                </Link>
-              </li>
-              <li>
-                <Link href="/practice-questions" className="inline-block py-1 hover:text-brand-gold">
-                  Free Practice Questions
-                </Link>
-              </li>
+            </ul>
+            {undergraduateExams.length > 0 && (
+              <>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-white/50">Undergraduate</p>
+                <ul className="mt-1 space-y-0.5 text-sm">
+                  {undergraduateExams.map((exam) => (
+                    <li key={exam.slug}>
+                      <Link href={`/exams/${exam.slug}`} className={linkClass}>
+                        {examDisplayName(exam)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-white">Prepare</p>
+            <ul className="mt-3 space-y-0.5 text-sm">
+              {prepareLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-white">Account</p>
+            <p className="text-sm font-semibold text-white">Percentile Lab</p>
             <ul className="mt-3 space-y-0.5 text-sm">
-              <li>
-                <Link href="/login" className="inline-block py-1 hover:text-brand-gold">
-                  Log in
-                </Link>
-              </li>
-              <li>
-                <Link href="/register" className="inline-block py-1 hover:text-brand-gold">
-                  Create an account
-                </Link>
-              </li>
+              {companyLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

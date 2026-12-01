@@ -111,7 +111,7 @@ export function ResourceTabs({
   videos: ResourceItem[];
   materials: ResourceItem[];
 }) {
-  const [tab, setTab] = useState<"videos" | "materials">("videos");
+  const [tab, setTab] = useState<"videos" | "materials">(videos.length > 0 ? "videos" : "materials");
 
   return (
     <div>
@@ -120,32 +120,36 @@ export function ResourceTabs({
         aria-label="Resource type"
         className="flex gap-2 border-b border-black/10 pb-4"
       >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "videos"}
-          onClick={() => setTab("videos")}
-          className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-            tab === "videos"
-              ? "bg-brand-navy text-white"
-              : "bg-brand-cream text-brand-ink/70 hover:bg-brand-navy/10"
-          }`}
-        >
-          Videos
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "materials"}
-          onClick={() => setTab("materials")}
-          className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-            tab === "materials"
-              ? "bg-brand-navy text-white"
-              : "bg-brand-cream text-brand-ink/70 hover:bg-brand-navy/10"
-          }`}
-        >
-          Study Materials
-        </button>
+        {videos.length > 0 && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "videos"}
+            onClick={() => setTab("videos")}
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+              tab === "videos"
+                ? "bg-brand-navy text-white"
+                : "bg-brand-cream text-brand-ink/70 hover:bg-brand-navy/10"
+            }`}
+          >
+            Videos
+          </button>
+        )}
+        {materials.length > 0 && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "materials"}
+            onClick={() => setTab("materials")}
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+              tab === "materials"
+                ? "bg-brand-navy text-white"
+                : "bg-brand-cream text-brand-ink/70 hover:bg-brand-navy/10"
+            }`}
+          >
+            Study Materials
+          </button>
+        )}
       </div>
 
       <div className="mt-8">

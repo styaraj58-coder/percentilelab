@@ -3,17 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { FreeTestPicker } from "@/components/free-test-picker";
 import { Logo } from "@/components/logo";
 import { signOutAction } from "@/lib/actions";
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/courses", label: "Courses" },
-  { href: "/tests", label: "Tests" },
-  { href: "/blog", label: "Blog" },
-  { href: "/resources", label: "Resources" },
-];
+import { mainNav } from "@/lib/site-nav";
 
 const navLinkClass =
   "relative whitespace-nowrap text-sm font-medium text-brand-ink/80 transition-colors hover:text-brand-navy after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-brand-gold after:transition-all after:duration-200 hover:after:w-full";
@@ -23,7 +16,27 @@ type SessionInfo = {
   role: string;
 } | null;
 
-export function SiteHeaderClient({ session }: { session: SessionInfo }) {
+const chevron = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:rotate-180"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth={2}
+    aria-hidden="true"
+  >
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+  </svg>
+);
+
+export function SiteHeaderClient({
+  session,
+  freeExamSlugs,
+}: {
+  session: SessionInfo;
+  freeExamSlugs: string[];
+}) {
   const [open, setOpen] = useState(false);
   const dashboardHref = session?.role === "ADMIN" ? "/admin" : "/student";
 
@@ -33,11 +46,42 @@ export function SiteHeaderClient({ session }: { session: SessionInfo }) {
         <Logo />
 
         <nav className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={navLinkClass}>
-              {link.label}
-            </Link>
-          ))}
+          {mainNav.map((item) =>
+            item.groups ? (
+              <div key={item.href} className="group relative">
+                <Link href={item.href} className={`${navLinkClass} inline-flex items-center gap-1`}>
+                  {item.label}
+                  {chevron}
+                </Link>
+                <div className="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="rounded-xl border border-black/5 bg-white p-2 shadow-xl">
+                    {item.groups.map((group, i) => (
+                      <div key={group.heading ?? i} className={i > 0 ? "mt-1 border-t border-black/5 pt-1" : ""}>
+                        {group.heading && (
+                          <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-brand-gold">
+                            {group.heading}
+                          </p>
+                        )}
+                        {group.links.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            className="block rounded-md px-3 py-2 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-cream"
+                          >
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <Link key={item.href} href={item.href} className={navLinkClass}>
+                {item.label}
+              </Link>
+            )
+          )}
         </nav>
 
         <div className="hidden items-center gap-4 lg:flex">
@@ -135,122 +179,95 @@ export function SiteHeaderClient({ session }: { session: SessionInfo }) {
               </div>
             </div>
           ) : (
-            <div className="group relative">
-              <button
-                type="button"
-                className="flex items-center gap-1 rounded-full p-2 text-brand-navy transition-colors hover:bg-brand-cream"
-                aria-label="Account menu"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.75}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"
-                  />
-                </svg>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:rotate-180"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
-                </svg>
-              </button>
-              <div className="invisible absolute right-0 top-full z-50 w-44 pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <div className="overflow-hidden rounded-xl bg-brand-navy py-2 shadow-lg">
-                  <Link
-                    href="/login"
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-4 w-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3-3 3M3.75 12h11.25"
-                      />
-                    </svg>
-                    Login
-                  </Link>
-                  <Link
-                    href="/register"
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-4 w-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15 19.5a3 3 0 0 0-3-3h-3a3 3 0 0 0-3 3M13.5 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM19 8v6M22 11h-6"
-                      />
-                    </svg>
-                    Register
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <>
+              <Link href="/login" className={navLinkClass}>
+                Log In
+              </Link>
+              <FreeTestPicker loggedIn={false} freeExamSlugs={freeExamSlugs} />
+            </>
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center rounded-md text-brand-navy lg:hidden"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
+        <div className="flex items-center gap-2 lg:hidden">
+          {!session && <FreeTestPicker loggedIn={false} freeExamSlugs={freeExamSlugs} shortLabel="Free test" />}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-9 w-9 items-center justify-center rounded-md text-brand-navy"
+            aria-label="Toggle menu"
+            aria-expanded={open}
           >
-            {open ? (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              {open ? (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {open && (
         <div className="border-t border-black/5 bg-white px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="text-sm font-medium text-brand-ink/80 hover:text-brand-navy"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {mainNav.map((item) =>
+              item.groups ? (
+                <details key={item.href} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-brand-ink/80 hover:text-brand-navy">
+                    {item.label}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-4 w-4 transition-transform group-open:rotate-180"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div className="mt-2 space-y-1 border-l-2 border-brand-gold/40 pl-3">
+                    {item.groups.map((group, i) => (
+                      <div key={group.heading ?? i}>
+                        {group.heading && (
+                          <p className="pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-brand-gold">
+                            {group.heading}
+                          </p>
+                        )}
+                        {group.links.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => setOpen(false)}
+                            className="block py-1.5 text-sm text-brand-ink/80 hover:text-brand-navy"
+                          >
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="text-sm font-medium text-brand-ink/80 hover:text-brand-navy"
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </nav>
           <div className="mt-4 flex flex-col gap-3 border-t border-black/5 pt-4">
             {session ? (
@@ -284,14 +301,15 @@ export function SiteHeaderClient({ session }: { session: SessionInfo }) {
               </>
             ) : (
               <>
-                <Link href="/login" className="text-sm font-medium text-brand-navy">
-                  Log in
+                <Link href="/login" onClick={() => setOpen(false)} className="text-sm font-medium text-brand-navy">
+                  Log In
                 </Link>
                 <Link
                   href="/register"
-                  className="rounded-md bg-brand-gold px-4 py-2 text-center text-sm font-semibold text-brand-navy"
+                  onClick={() => setOpen(false)}
+                  className="rounded-md border border-brand-navy/20 px-4 py-2 text-center text-sm font-semibold text-brand-navy"
                 >
-                  Get Started
+                  Create free account
                 </Link>
               </>
             )}

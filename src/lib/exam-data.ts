@@ -37,6 +37,9 @@ export type ExamInfo = {
   // Set once the conducting body has announced this cycle's dates; the page
   // then shows them as announced dates instead of typical windows.
   datesAnnouncement?: string;
+  // Undergraduate entrance exams are listed in their own group, apart from
+  // the MBA/PGDM exams.
+  level?: "undergraduate";
 };
 
 export const exams: ExamInfo[] = [
@@ -313,6 +316,7 @@ export const exams: ExamInfo[] = [
   },
   {
     slug: "ug-bms-cet",
+    level: "undergraduate",
     shortName: "UG BMS CET",
     fullName: "MAH BBA/BMS/BCA/BBM CET (Undergraduate)",
     conductedBy: "State CET Cell, Maharashtra",
@@ -393,3 +397,7 @@ export const exams: ExamInfo[] = [
 export function examDisplayName(exam: ExamInfo) {
   return exam.seoName ?? exam.shortName;
 }
+
+// MBA/PGDM exams first, then the undergraduate group, as the site lists them.
+export const postgraduateExams = exams.filter((exam) => exam.level !== "undergraduate");
+export const undergraduateExams = exams.filter((exam) => exam.level === "undergraduate");

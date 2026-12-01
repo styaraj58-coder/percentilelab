@@ -17,7 +17,21 @@ const getResources = unstable_cache(
   { revalidate: 60, tags: ["resources"] }
 );
 
-export const metadata: Metadata = { title: "Study Resources | Percentile Lab" };
+export const metadata: Metadata = {
+  title: "Free MBA Entrance Exam Preparation | Percentile Lab",
+  description:
+    "Free preparation for MBA CET, CAT, MAT, ATMA and UG BMS CET: 10 sample questions with solutions, practice questions, a score calculator, articles and study material.",
+  alternates: { canonical: "/resources" },
+};
+
+// The free tools, always available; videos and PDFs are listed below them
+// once some have been added.
+const freeTools = [
+  { href: "/sample-test", title: "10 free questions", text: "Quant, reasoning and verbal with a written solution for each. No signup." },
+  { href: "/practice-questions", title: "Practice questions", text: "Free MBA CET practice questions by topic, with answers." },
+  { href: "/tools/score-calculator", title: "Score calculator", text: "Your raw score from your attempts, using each exam's marking scheme." },
+  { href: "/blog", title: "Preparation articles", text: "Exam patterns, cutoffs, dates and preparation strategy." },
+];
 
 const articles = [
   {
@@ -50,19 +64,37 @@ export default async function ResourcesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <p className="text-xs font-semibold uppercase tracking-wide text-brand-gold">
-        Study Resources
+        Free Prep
       </p>
       <h1 className="mt-2 text-3xl font-bold text-brand-navy sm:text-4xl">
-        Videos, PDFs, and prep tips in one place
+        Free preparation, in one place
       </h1>
       <p className="mt-3 max-w-2xl text-brand-ink/70">
-        Free study material curated by the Percentile Lab team - pick a tab
-        below to browse.
+        Everything here is free. Start with the sample questions, then use the
+        tools and articles for your exam.
       </p>
 
-      <div className="mt-10">
-        <ResourceTabs videos={videos} materials={materials} />
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {freeTools.map((tool) => (
+          <Link
+            key={tool.href}
+            href={tool.href}
+            className="group rounded-2xl border border-black/10 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-brand-gold/60 hover:shadow-lg"
+          >
+            <h2 className="font-semibold text-brand-navy group-hover:text-brand-gold">{tool.title} &rarr;</h2>
+            <p className="mt-2 text-sm text-brand-ink/70">{tool.text}</p>
+          </Link>
+        ))}
       </div>
+
+      {videos.length + materials.length > 0 && (
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold text-brand-navy">Videos and study material</h2>
+          <div className="mt-6">
+            <ResourceTabs videos={videos} materials={materials} />
+          </div>
+        </div>
+      )}
 
       <div className="mx-auto mt-20 max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-wide text-brand-gold">
