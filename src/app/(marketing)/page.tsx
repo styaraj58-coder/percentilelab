@@ -9,6 +9,7 @@ import { HeroVideo } from "@/components/hero-video";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { Testimonials } from "@/components/testimonials";
+import { founder, getQuestionBankStats } from "@/lib/academic";
 import { examDisplayName, exams, postgraduateExams, undergraduateExams, type ExamInfo } from "@/lib/exam-data";
 import {
   courseDetailLabels,
@@ -23,8 +24,8 @@ import { EXAM_TARGET_EXAM } from "@/lib/site";
 import { countTestsByType, getPublishedTests, summariseTests } from "@/lib/tests-data";
 import { getTestimonials } from "@/lib/testimonials-data";
 
-// What a student sees after every mock. Section 3 of the page; a real report
-// preview replaces this grid in the next round of changes.
+// What a student sees after every mock (section 3), with a link to the full
+// sample report.
 const analysisFeatures: { title: string; description: string; icon: React.ReactNode }[] = [
   {
     title: "Percentile",
@@ -119,7 +120,7 @@ const check = (
 );
 
 export default async function HomePage() {
-  const [session, tests, testimonials, studentCount, latestPosts] = await Promise.all([
+  const [session, tests, testimonials, studentCount, latestPosts, bank] = await Promise.all([
     auth(),
     getPublishedTests(),
     getTestimonials(),
@@ -130,6 +131,7 @@ export default async function HomePage() {
       take: 3,
       select: { slug: true, title: true },
     }),
+    getQuestionBankStats(),
   ]);
   const loggedIn = Boolean(session?.user);
 
@@ -390,14 +392,23 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-10 text-center">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/sample-report"
+              className="inline-flex items-center gap-2 rounded-md bg-brand-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-light"
+            >
+              See a full sample report
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
             <Link
               href="/sample-test"
               className="text-sm font-semibold text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-gold"
             >
-              Try 10 questions and see your result &rarr;
+              Or try 10 questions yourself &rarr;
             </Link>
-          </p>
+          </div>
         </div>
       </section>
 
@@ -544,6 +555,54 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* 7. Faculty and academic quality */}
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24">
+        <Reveal className="text-center">
+          <SectionHeading
+            eyebrow="Academic quality"
+            title="Who builds the tests, and how they are checked"
+          />
+        </Reveal>
+        <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_2fr]">
+          <div className="flex items-center gap-4 rounded-2xl border border-black/10 bg-white p-6">
+            {founder.photo && (
+              <Image
+                src={founder.photo}
+                alt={`${founder.name}, ${founder.role} of Percentile Lab`}
+                width={731}
+                height={731}
+                className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-brand-gold/30"
+              />
+            )}
+            <div>
+              <p className="text-lg font-semibold text-brand-navy">{founder.name}</p>
+              <p className="text-sm text-brand-ink/60">{founder.role}</p>
+              <p className="mt-1 text-sm font-medium text-brand-ink/80">{founder.credentials.join(" · ")}</p>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {[
+              {
+                value: bank.explained.toLocaleString("en-IN"),
+                label: "questions with a written solution - and each exam's coverage is published on its test-series page",
+              },
+              { value: "Real", label: "difficulty % on every question, from how students actually answered it" },
+              { value: "Exam-wise", label: "tests set section by section for each exam, with its own marking scheme" },
+            ].map((item) => (
+              <div key={item.label} className="rounded-2xl bg-brand-cream p-5">
+                <p className="text-2xl font-bold text-brand-navy">{item.value}</p>
+                <p className="mt-1 text-sm text-brand-ink/70">{item.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="mt-6 text-center">
+          <Link href="/about" className="text-sm font-semibold text-brand-navy hover:text-brand-gold">
+            About the team and how questions are checked &rarr;
+          </Link>
+        </p>
       </section>
 
       {/* 8. Student evidence (renders nothing until testimonials are approved) */}

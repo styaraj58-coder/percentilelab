@@ -9,6 +9,7 @@ const prepareLinks = [
   { href: "/courses", label: "Courses" },
   { href: "/test-series", label: "Test series" },
   { href: "/tests", label: "Mock tests" },
+  { href: "/sample-report", label: "Sample report" },
   { href: "/sample-test", label: "10 free questions" },
   { href: "/practice-questions", label: "Practice questions" },
   { href: "/tools/score-calculator", label: "Score calculator" },

@@ -44,6 +44,7 @@ export const mainNav: NavItem[] = [
         links: [
           { href: "/tests", label: "All mock tests" },
           { href: "/test-series", label: "Test series by exam" },
+          { href: "/sample-report", label: "Sample analysis report" },
         ],
       },
     ],

@@ -109,6 +109,12 @@ export default async function TestSeriesPage({ params }: Props) {
             ))}
           </dl>
 
+          <p className="mt-4 text-sm">
+            <Link href="/sample-report" className="font-semibold text-brand-navy hover:text-brand-gold">
+              See a sample report - what you get after every mock &rarr;
+            </Link>
+          </p>
+
           {summary.fullLength > 0 && summary.onCurrentPattern < summary.fullLength && (
             <p className="mt-4 max-w-2xl text-sm text-brand-ink/70">
               The current {name} paper is {exam.pattern.totalQuestions} in {exam.pattern.duration}.{" "}

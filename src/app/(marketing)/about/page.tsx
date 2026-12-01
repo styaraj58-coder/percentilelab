@@ -2,79 +2,184 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "About | Percentile Lab" };
+import { faculty, founder, getQuestionBankStats, type Educator } from "@/lib/academic";
+import { SITE_EMAIL, SITE_INSTAGRAM, SITE_LINKEDIN, SITE_PHONE } from "@/lib/site";
 
-export default function AboutPage() {
+export const metadata: Metadata = {
+  title: "About Percentile Lab - Founder, Teaching Approach and Question Quality",
+  description:
+    "Who builds Percentile Lab, how the mocks and analysis are designed, and how the question bank and written solutions are kept accurate.",
+  alternates: { canonical: "/about" },
+};
+
+const approach = [
+  {
+    title: "Built around your exam",
+    text: "Each test is set up section by section for one exam - MBA CET, CAT, MAT, ATMA or UG BMS CET - with that exam's marking scheme, including negative marking where the exam has it.",
+  },
+  {
+    title: "Analysis first",
+    text: "A raw score does not say what went wrong. Every attempt gets a section-wise score, time on every question, weak topics where questions are tagged, and a written solution to review.",
+  },
+  {
+    title: "Practise what it points to",
+    text: "The report ends with a recommended next step - a section, a topic or your pacing - so the next practice session goes where the marks are.",
+  },
+];
+
+function EducatorCard({ person }: { person: Educator }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 [&>*]:max-w-3xl">
-      <p className="text-xs font-semibold uppercase tracking-wide text-brand-gold">
-        About us
-      </p>
-      <h1 className="mt-2 text-3xl font-bold text-brand-navy sm:text-4xl">
-        Built for one goal: a higher percentile, on any MBA entrance exam
-      </h1>
-
-      <div className="mt-6 flex items-center gap-4">
+    <div className="flex items-start gap-4 rounded-2xl border border-black/10 bg-white p-6">
+      {person.photo ? (
         <Image
-          src="/images/satya-raj-headshot.jpg"
-          alt="Satya Raj, founder of Percentile Lab"
+          src={person.photo}
+          alt={`${person.name}, ${person.role} at Percentile Lab`}
           width={731}
           height={731}
-          className="h-20 w-20 rounded-full object-cover ring-2 ring-brand-gold/30 transition-transform duration-300 hover:scale-105 sm:h-24 sm:w-24"
+          className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-brand-gold/30"
         />
-        <div>
-          <p className="font-semibold text-brand-navy">Satya Raj</p>
-          <p className="text-sm text-brand-ink/60">Founder - CET 99%iler</p>
-        </div>
-      </div>
-
-      <div className="mt-8 space-y-6 text-brand-ink/80">
-        <p>
-          Percentile Lab exists because generic mock tests don&apos;t tell
-          you what actually went wrong. A raw score doesn&apos;t tell you
-          whether you lost marks to a weak section, slow pacing, or silly
-          mistakes on questions you already knew how to solve: and every
-          MBA entrance exam scores you a little differently, so a mock that
-          isn&apos;t built around your exam&apos;s actual pattern isn&apos;t
-          telling you much at all.
-        </p>
-        <p>
-          Every test on this platform is built around the structure of the
-          exam you&apos;re actually taking: CAT, MAH-CET, MAT, ATMA, and
-          more: timed, sectional, and scored the way
-          the real exam scores you. But the part that actually moves your
-          percentile happens after you submit: a full breakdown of your
-          accuracy by section, how long you spent on every single question,
-          and a question-by-question review with the correct answer and
-          explanation.
-        </p>
-        <p>
-          Whether you&apos;re just starting your prep or in the final
-          stretch before exam day, the idea is the same: practice with
-          intent, and let the data tell you exactly what to fix next.
-        </p>
-      </div>
-
-      <div className="mt-10 rounded-xl border border-black/5 bg-brand-cream p-6">
-        <h2 className="text-lg font-semibold text-brand-navy">
-          What you get with every test
-        </h2>
-        <ul className="mt-4 grid list-disc grid-cols-1 gap-x-8 gap-y-3 pl-5 text-sm text-brand-ink/80 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3">
-          <li>Sectional MCQ format matching your target exam</li>
-          <li>Live countdown timer per test</li>
-          <li>Overall score and percentile</li>
-          <li>Section-wise accuracy breakdown</li>
-          <li>Time spent per question</li>
-          <li>Full answer review with explanations</li>
+      ) : (
+        <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-brand-navy text-2xl font-bold text-white">
+          {person.name.charAt(0)}
+        </span>
+      )}
+      <div>
+        <p className="text-lg font-semibold text-brand-navy">{person.name}</p>
+        <p className="text-sm text-brand-ink/60">{person.role}</p>
+        <ul className="mt-2 space-y-1 text-sm text-brand-ink/80">
+          {person.credentials.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
         </ul>
+        {person.subjects && person.subjects.length > 0 && (
+          <p className="mt-2 text-xs text-brand-ink/60">Teaches: {person.subjects.join(", ")}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default async function AboutPage() {
+  const bank = await getQuestionBankStats();
+
+  const quality = [
+    {
+      title: "Written solutions, counted in public",
+      text: `${bank.explained.toLocaleString("en-IN")} of the ${bank.questions.toLocaleString("en-IN")} published questions (${bank.explainedShare}%) have a written solution. Each exam's test-series page shows its own figure, so you know before you buy.`,
+    },
+    {
+      title: "The free sample only uses solved questions",
+      text: "Every question in the 10-question free sample has a written solution - a question without one is never picked.",
+    },
+    {
+      title: "Difficulty from real answers",
+      text: "The difficulty % next to each question in your review is the share of students who answered it wrongly, so it reflects how the question actually played, not a guess.",
+    },
+    {
+      title: "Spot a mistake? Tell us",
+      text: `Write to ${SITE_EMAIL} with the test name and question number and we will check it.`,
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div className="max-w-3xl">
+        <p className="text-xs font-semibold uppercase tracking-wide text-brand-gold">About us</p>
+        <h1 className="mt-2 text-3xl font-bold text-brand-navy sm:text-4xl">
+          Built for one goal: a higher percentile, on any MBA entrance exam
+        </h1>
+        <p className="mt-4 text-brand-ink/80">
+          Percentile Lab exists because generic mock tests don&apos;t tell you
+          what actually went wrong. A raw score doesn&apos;t tell you whether you
+          lost marks to a weak section, slow pacing, or mistakes on questions you
+          already knew how to solve - and every entrance exam scores you a little
+          differently.
+        </p>
       </div>
 
-      <div className="mt-10">
+      <section className="mt-14" aria-labelledby="team-heading">
+        <h2 id="team-heading" className="text-2xl font-bold text-brand-navy">
+          {faculty.length > 0 ? "Founder and faculty" : "Founder"}
+        </h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <EducatorCard person={founder} />
+          {faculty.map((person) => (
+            <EducatorCard key={person.name} person={person} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-14" aria-labelledby="approach-heading">
+        <h2 id="approach-heading" className="text-2xl font-bold text-brand-navy">How we teach</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {approach.map((item, i) => (
+            <div key={item.title} className="rounded-2xl border border-black/10 bg-white p-6">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-gold text-sm font-bold text-brand-navy">
+                {i + 1}
+              </span>
+              <h3 className="mt-4 font-semibold text-brand-navy">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-brand-ink/75">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm">
+          <Link href="/sample-report" className="font-semibold text-brand-navy hover:text-brand-gold">
+            See a sample mock report &rarr;
+          </Link>
+        </p>
+      </section>
+
+      <section className="mt-14 rounded-2xl bg-brand-cream p-6 sm:p-8" aria-labelledby="quality-heading">
+        <h2 id="quality-heading" className="text-2xl font-bold text-brand-navy">How we keep questions accurate</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {quality.map((item) => (
+            <div key={item.title} className="rounded-xl bg-white p-5">
+              <h3 className="font-semibold text-brand-navy">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-brand-ink/75">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-14" aria-labelledby="contact-heading">
+        <h2 id="contact-heading" className="text-2xl font-bold text-brand-navy">Contact</h2>
+        <ul className="mt-4 space-y-2 text-sm text-brand-ink/80">
+          <li>
+            Email:{" "}
+            <a href={`mailto:${SITE_EMAIL}`} className="font-semibold text-brand-navy hover:text-brand-gold">
+              {SITE_EMAIL}
+            </a>
+          </li>
+          <li>
+            Phone and WhatsApp:{" "}
+            <a href={`tel:${SITE_PHONE}`} className="font-semibold text-brand-navy hover:text-brand-gold">
+              +91 80531 34016
+            </a>
+          </li>
+          <li>
+            <a href={SITE_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-navy hover:text-brand-gold">
+              Instagram
+            </a>
+            {" · "}
+            <a href={SITE_LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-navy hover:text-brand-gold">
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <div className="mt-12 flex flex-wrap gap-3">
         <Link
           href="/register"
           className="inline-block rounded-md bg-brand-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-light"
         >
           Create your free account
+        </Link>
+        <Link
+          href="/courses"
+          className="inline-block rounded-md border border-brand-navy/20 px-6 py-3 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-cream"
+        >
+          See the courses
         </Link>
       </div>
     </div>
