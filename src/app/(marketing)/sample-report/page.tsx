@@ -81,11 +81,12 @@ export default async function SampleReportPage() {
       <section className="mt-6 rounded-xl border border-black/5 bg-white p-5">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-gold">Your percentile</h2>
         <p className="mt-2 text-sm text-brand-ink/80">
-          In a real report this box shows your percentile: the share of attempts
-          on the same test that scored below you. Next to it we show how many
-          submitted attempts it compares you with. Every attempt counts,
-          retakes included. While a test has fewer than{" "}
-          {PERCENTILE_PROVISIONAL_BELOW} attempts, the percentile is marked
+          In a real report this box shows your percentile: the share of
+          students on the same test who scored below you. Each student counts
+          once, at their best attempt, and next to it we show how many students
+          that is. If you retake a test, your highest percentile is the one
+          that counts. While a test has fewer than{" "}
+          {PERCENTILE_PROVISIONAL_BELOW} students, the percentile is marked
           provisional, because a small group can move it a lot.
         </p>
       </section>

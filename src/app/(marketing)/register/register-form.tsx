@@ -178,6 +178,14 @@ export function RegisterForm({
         {pending ? "Creating account..." : "Create account"}
       </button>
 
+      <p className="text-center text-xs text-brand-ink/60">
+        By creating an account you agree to our{" "}
+        <Link href="/privacy-policy" className="font-medium text-brand-navy underline hover:text-brand-gold">
+          privacy policy
+        </Link>
+        .
+      </p>
+
       <p className="text-center text-sm text-brand-ink/70">
         Already have an account?{" "}
         <Link href="/login" className="inline-block py-2 font-medium text-brand-navy hover:text-brand-gold">

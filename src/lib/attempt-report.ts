@@ -16,8 +16,8 @@ export type ReportAnswer = { selectedOptionId: string | null; timeSpentSeconds: 
 
 export type ReportRow = { index: number; id: string; difficulty: number | null; seconds: number };
 
-// Below this many submitted attempts a test's percentile is shown as
-// provisional: with a small group, one more attempt can move it a lot.
+// Below this many students a test's percentile is shown as provisional:
+// with a small group, one more student can move it a lot.
 export const PERCENTILE_PROVISIONAL_BELOW = 30;
 
 // A topic needs at least this many questions in the test before it can be
@@ -167,11 +167,11 @@ export function buildAttemptReport(
 
 export type AttemptReport = ReturnType<typeof buildAttemptReport>;
 
-// "Compared with 12 submitted attempts, retakes included" - the comparison
-// group a percentile is measured against, in words.
-export function percentileBasis(totalAttempts: number) {
+// "Compared with 12 students..." - the comparison group a percentile is
+// measured against, in words. Each student counts once, at their best attempt.
+export function percentileBasis(totalStudents: number) {
   return {
-    provisional: totalAttempts < PERCENTILE_PROVISIONAL_BELOW,
-    text: `Compared with ${totalAttempts} submitted ${totalAttempts === 1 ? "attempt" : "attempts"} of this test. Every attempt counts, including retakes.`,
+    provisional: totalStudents < PERCENTILE_PROVISIONAL_BELOW,
+    text: `Compared with ${totalStudents} ${totalStudents === 1 ? "student" : "students"} who took this test, each counted once at their best attempt. If you retake it, your highest percentile is the one that counts.`,
   };
 }

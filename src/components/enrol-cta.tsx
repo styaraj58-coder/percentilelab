@@ -72,7 +72,10 @@ export function EnrolCta({
         <p className="mt-2 text-xs text-red-600">{state.error}</p>
       ) : (
         <p className={`mt-2 text-xs ${noteClass}`}>
-          We will call you to confirm your seat and payment. Nothing is charged online.
+          We will call you to confirm your seat and payment. Nothing is charged online.{" "}
+          <Link href="/refund-policy" className="font-semibold underline">
+            Refund policy
+          </Link>
         </p>
       )}
     </form>

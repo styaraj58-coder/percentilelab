@@ -92,6 +92,11 @@ export function planName(plan: PlanKind, examName: string) {
   return plan === "course" ? `${examName} Preparation Course` : `${examName} ${testSeries.name}`;
 }
 
+// Refund window in days: live courses until this many days after the batch
+// starts; the Test Series this many days from payment, if no paid test was
+// submitted. See /refund-policy.
+export const REFUND_DAYS = 7;
+
 const rupees = new Intl.NumberFormat("en-IN");
 
 export function formatPrice(amount: number | null | undefined) {

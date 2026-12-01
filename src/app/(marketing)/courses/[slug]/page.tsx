@@ -7,7 +7,7 @@ import { EnrolCta } from "@/components/enrol-cta";
 import { EnquireNow } from "@/components/enquire-now";
 import { JsonLd } from "@/components/json-ld";
 import { examDisplayName, exams } from "@/lib/exam-data";
-import { courseDetailLabels, courseDetails, courseIncludes, coursePrices, formatPrice } from "@/lib/plans";
+import { courseDetailLabels, courseDetails, courseIncludes, coursePrices, formatPrice, REFUND_DAYS } from "@/lib/plans";
 import { EXAM_TARGET_EXAM, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getPublishedTests, summariseTests } from "@/lib/tests-data";
 
@@ -216,6 +216,14 @@ export default async function CourseDetailPage({ params }: Props) {
             </li>
           ))}
         </ol>
+        <p className="mt-4 text-sm text-brand-ink/70">
+          Changed your mind? You get a full refund if you ask before the batch
+          starts or within {REFUND_DAYS} days of the batch start date -{" "}
+          <Link href="/refund-policy" className="font-semibold text-brand-navy underline hover:text-brand-gold">
+            refund policy
+          </Link>
+          .
+        </p>
         {price != null && (
           <div className="mt-6">
             <EnrolCta

@@ -233,6 +233,11 @@ export default async function HomePage() {
         "Open the course or test-series page for your exam and tap Enrol. Our team calls you on your registered number to confirm your seat and share the payment details - nothing is charged online.",
     },
     {
+      question: "Can I get a refund?",
+      answer:
+        "Yes. For a live course, you get a full refund if you ask before your batch starts or within 7 days of the batch start date. For the Test Series, you get a full refund if you ask within 7 days of paying and have not submitted any paid test. The refund policy page has the details.",
+    },
+    {
       question: "How do I begin?",
       answer:
         "Pick your exam above, take a free test and read your analysis. It shows which sections and question types to work on next, and you can decide on the test series or a course after that.",

@@ -141,8 +141,12 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-xs text-white/50">
-          © {new Date().getFullYear()} Percentile Lab. All rights reserved.
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50">
+          <span>© {new Date().getFullYear()} Percentile Lab. All rights reserved.</span>
+          <span className="flex gap-4">
+            <Link href="/refund-policy" className="hover:text-brand-gold">Refund policy</Link>
+            <Link href="/privacy-policy" className="hover:text-brand-gold">Privacy policy</Link>
+          </span>
         </div>
       </div>
     </footer>

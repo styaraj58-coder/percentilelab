@@ -66,10 +66,14 @@ export default async function AttemptResultsPage({
   const [questionStats, cachedTop, standing] = await Promise.all([
     getQuestionStats(test.id),
     getLeaderboardTop(test.id),
-    queryStanding(prisma, test.id, myScore, attempt.submittedAt),
+    queryStanding(prisma, test.id, session.user.id, myScore),
   ]);
+  // This attempt's percentile, against every other student's best attempt.
   const percentile = standing.percentile;
-  const myRank = standing.rank;
+  // On the leaderboard each student appears once, with their best attempt.
+  const myRank = standing.best.rank;
+  const myBestScore = standing.bestScore;
+  const isBestAttempt = myScore >= myBestScore;
   const leaderboardCount = standing.total;
   const myName = attempt.student.name;
   const difficultyByQuestion = computeDifficulty(
@@ -81,7 +85,7 @@ export default async function AttemptResultsPage({
   // Leaderboard top 10 (cached for 30 s). If this student belongs in it but
   // the cached copy predates their submission, read it fresh instead.
   let topRows = cachedTop;
-  if (myRank <= 10 && !topRows.some((r) => r.attemptId === attempt.id)) {
+  if (myRank <= 10 && !topRows.some((r) => r.studentId === session.user.id && r.score >= myBestScore)) {
     topRows = await queryLeaderboardTop(prisma, test.id);
   }
   const leaderboardTop = topRows.map((r, index) => ({
@@ -124,6 +128,9 @@ export default async function AttemptResultsPage({
           {basis.provisional && (
             <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-amber-700">Provisional</p>
           )}
+          {!isBestAttempt && (
+            <p className="mt-1 text-[11px] text-brand-ink/60">Your best: {standing.best.percentile}th</p>
+          )}
         </div>
         <div className="rounded-xl border border-black/5 bg-white p-3 sm:p-5">
           <p className="text-xs uppercase tracking-wide text-brand-ink/50">
@@ -138,7 +145,7 @@ export default async function AttemptResultsPage({
       <p className="mt-3 text-xs text-brand-ink/60">
         Percentile: {basis.text}
         {basis.provisional &&
-          " Fewer than 30 attempts so far, so it is provisional and can move as more students take this test."}
+          " Fewer than 30 students so far, so it is provisional and can move as more students take this test."}
       </p>
 
       {marking && (
@@ -156,8 +163,8 @@ export default async function AttemptResultsPage({
       <section className="mt-10">
         <h2 className="text-lg font-semibold text-brand-navy">Leaderboard</h2>
         <p className="mt-1 text-sm text-brand-ink/60">
-          Ranked by score among everyone who has taken this test
-          {myRank ? ` - you're ranked #${myRank} of ${leaderboardCount}.` : "."}
+          Each student once, with their best score on this test
+          {myRank ? ` - your best puts you #${myRank} of ${leaderboardCount} students.` : "."}
         </p>
         <div className="mt-4 overflow-x-auto rounded-xl border border-black/5 bg-white">
           <table className="w-full min-w-[380px] text-left text-sm">
@@ -204,7 +211,7 @@ export default async function AttemptResultsPage({
                     </span>
                   </td>
                   <td className="px-5 py-3 text-brand-ink/70">
-                    {formatMarks(myScore)}/{attempt.totalMarks}
+                    {formatMarks(myBestScore)}/{attempt.totalMarks}
                   </td>
                 </tr>
               )}

@@ -34,15 +34,25 @@ export async function queryQuestionStats(db: Db, testId: string) {
   }));
 }
 
-// Top of the leaderboard: highest score first, earliest submission wins ties.
+// Every student counts ONCE, at their best (highest-scoring) attempt: retakes
+// never add extra entries to the comparison group, and a student's standing is
+// the one from their best attempt.
+
+// Top of the leaderboard: each student's best attempt, highest score first,
+// earliest submission wins ties.
 export async function queryLeaderboardTop(db: Db, testId: string, take = 10) {
   const rows = await db.testAttempt.findMany({
     where: { testId, submittedAt: { not: null } },
-    orderBy: [{ score: "desc" }, { submittedAt: "asc" }],
-    take,
+    orderBy: [{ score: { sort: "desc", nulls: "last" } }, { submittedAt: "asc" }],
     select: { id: true, score: true, studentId: true, student: { select: { name: true } } },
   });
-  return rows.map((r) => ({
+  const seen = new Set<string>();
+  const best = rows.filter((r) => {
+    if (seen.has(r.studentId)) return false;
+    seen.add(r.studentId);
+    return true;
+  });
+  return best.slice(0, take).map((r) => ({
     attemptId: r.id,
     score: r.score ?? 0,
     studentId: r.studentId,
@@ -50,24 +60,39 @@ export async function queryLeaderboardTop(db: Db, testId: string, take = 10) {
   }));
 }
 
-// Where one submitted attempt stands among everyone who submitted this test.
-export async function queryStanding(db: Db, testId: string, myScore: number, mySubmittedAt: Date) {
-  const submitted = { testId, submittedAt: { not: null } };
-  const [total, below, above, tiedEarlier] = await Promise.all([
-    db.testAttempt.count({ where: submitted }),
-    // an attempt with no stored score counts as 0
-    db.testAttempt.count({
-      where: { ...submitted, OR: [{ score: { lt: myScore } }, ...(myScore > 0 ? [{ score: null }] : [])] },
-    }),
-    db.testAttempt.count({ where: { ...submitted, score: { gt: myScore } } }),
-    db.testAttempt.count({
-      where: { testId, score: myScore, submittedAt: { not: null, lt: mySubmittedAt } },
-    }),
-  ]);
+// Each student's best score on a test (an attempt with no stored score counts as 0).
+export async function queryBestScores(db: Db, testId: string) {
+  const rows = await db.testAttempt.groupBy({
+    by: ["studentId"],
+    where: { testId, submittedAt: { not: null } },
+    _max: { score: true },
+  });
+  return rows.map((r) => ({ studentId: r.studentId, score: r._max.score ?? 0 }));
+}
+
+// Where a score stands against every OTHER student's best score. The total
+// counts the student themself once.
+export function standingAmong(bests: { studentId: string; score: number }[], studentId: string, score: number) {
+  const others = bests.filter((b) => b.studentId !== studentId);
+  const below = others.filter((b) => b.score < score).length;
+  const above = others.filter((b) => b.score > score).length;
+  const total = others.length + 1;
   return {
     total,
-    percentile: total ? Math.round((below / total) * 1000) / 10 : 0,
-    rank: above + tiedEarlier + 1,
+    percentile: Math.round((below / total) * 1000) / 10,
+    rank: above + 1,
+  };
+}
+
+// One attempt's standing, plus the student's best standing on the same test
+// (the one that counts - it equals this attempt's when this is their best).
+export async function queryStanding(db: Db, testId: string, studentId: string, myScore: number) {
+  const bests = await queryBestScores(db, testId);
+  const bestScore = Math.max(myScore, bests.find((b) => b.studentId === studentId)?.score ?? 0);
+  return {
+    ...standingAmong(bests, studentId, myScore),
+    bestScore,
+    best: standingAmong(bests, studentId, bestScore),
   };
 }
 
