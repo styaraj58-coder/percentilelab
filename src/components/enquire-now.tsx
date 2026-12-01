@@ -6,6 +6,12 @@ import { submitEnquiry } from "@/app/(marketing)/enquiry-actions";
 
 export function EnquireNow() {
   const [open, setOpen] = useState(false);
+  // The page the enquiry is sent from, so it can be counted against that exam.
+  const [page, setPage] = useState("");
+  const openForm = () => {
+    setPage(window.location.pathname + window.location.search);
+    setOpen(true);
+  };
   const [state, formAction, pending] = useActionState(submitEnquiry, undefined);
 
   return (
@@ -14,7 +20,7 @@ export function EnquireNow() {
           nothing sits over the page text. */}
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={openForm}
         aria-label="Enquire now"
         title="Enquire now"
         className="fixed bottom-[5.5rem] right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold text-brand-navy shadow-lg shadow-black/20 transition-colors hover:bg-brand-gold-light sm:hidden"
@@ -28,7 +34,7 @@ export function EnquireNow() {
       {/* Tablets and desktops: the vertical tab on the right edge. */}
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={openForm}
         className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 rounded-l-lg bg-brand-gold px-3 py-4 text-sm font-semibold text-brand-navy shadow-lg transition-colors hover:bg-brand-gold-light [writing-mode:vertical-rl] sm:block"
       >
         Enquire Now
@@ -88,6 +94,7 @@ export function EnquireNow() {
                 </p>
 
                 <form action={formAction} className="mt-5 space-y-4">
+                  <input type="hidden" name="page" value={page} />
                   {state?.error && (
                     <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
                       {state.error}

@@ -15,7 +15,7 @@ export default async function StudentDashboardPage() {
   const [student, tests] = await Promise.all([
     prisma.user.findUnique({
       where: { id: studentId },
-      select: { targetExam: true, isPremium: true },
+      select: { targetExam: true, isPremium: true, college: true, course: true },
     }),
     getPublishedTests(),
   ]);
@@ -52,6 +52,19 @@ export default async function StudentDashboardPage() {
           the exam you registered for, plus the sectional tests open to everyone.
         </p>
       )}
+
+      {/* College and course are no longer asked at signup; ask once the
+          student has finished a test. */}
+      {session!.user.role !== "ADMIN" &&
+        (!student?.college || !student?.course) &&
+        attempts.some((a) => a.submittedAt) && (
+          <p className="mt-4 rounded-md bg-brand-cream px-4 py-3 text-sm text-brand-navy">
+            Add your college and course to your profile - it takes a few seconds.{" "}
+            <Link href="/student/profile" className="font-semibold underline decoration-brand-gold underline-offset-2">
+              Complete your profile
+            </Link>
+          </p>
+        )}
 
       {myExamTests.length === 0 ? (
         <div className="mt-8 rounded-xl border border-dashed border-brand-navy/20 bg-white p-10 text-center text-brand-ink/60">

@@ -45,8 +45,9 @@ export const registerSchema = z.object({
     .min(10, "Enter a valid contact number")
     .max(15, "Enter a valid contact number")
     .regex(/^[0-9+\-\s]+$/, "Enter a valid contact number"),
-  college: z.string().trim().min(2, "College name is required"),
-  course: z.string().trim().min(2, "Course is required"),
+  // Not asked at signup any more - students add them later in their profile.
+  college: z.string().trim().max(150).optional(),
+  course: z.string().trim().max(150).optional(),
   targetExam: z.enum(MBA_ENTRANCE_EXAMS, {
     message: "Select an MBA entrance exam",
   }),

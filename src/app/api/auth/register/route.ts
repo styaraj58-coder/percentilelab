@@ -40,8 +40,8 @@ export async function POST(request: Request) {
       passwordHash,
       role: "STUDENT",
       phone,
-      college,
-      course,
+      college: college || null,
+      course: course || null,
       targetExam,
     },
   });

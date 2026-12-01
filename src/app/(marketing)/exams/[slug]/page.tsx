@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { EnquireNow } from "@/components/enquire-now";
 import { JsonLd } from "@/components/json-ld";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { buildExamFaqs } from "@/lib/exam-faq";
@@ -76,6 +77,7 @@ export default async function ExamLandingPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <EnquireNow />
       <JsonLd
         data={{
           "@context": "https://schema.org",

@@ -57,7 +57,7 @@ export function ExamDetails({ exam }: { exam: ExamInfo }) {
         </div>
 
         <div className="mt-4 overflow-x-auto rounded-xl border border-black/5 bg-white">
-          <table className="w-full min-w-[420px] text-left text-sm">
+          <table className="w-full text-left text-sm">
             <thead className="border-b border-black/5 bg-brand-cream/60 text-xs uppercase tracking-wide text-brand-ink/50">
               <tr>
                 <th className="px-5 py-3 font-medium">Section</th>

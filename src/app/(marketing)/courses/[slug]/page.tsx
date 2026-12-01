@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { auth } from "@/auth";
 import { EnrolCta } from "@/components/enrol-cta";
+import { EnquireNow } from "@/components/enquire-now";
 import { JsonLd } from "@/components/json-ld";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { courseDetailLabels, courseDetails, courseIncludes, coursePrices, formatPrice } from "@/lib/plans";
@@ -63,6 +64,7 @@ export default async function CourseDetailPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <EnquireNow />
       <JsonLd
         data={{
           "@context": "https://schema.org",

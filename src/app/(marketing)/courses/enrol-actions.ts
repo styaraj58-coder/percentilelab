@@ -2,6 +2,7 @@
 
 import { auth } from "@/auth";
 import { sendEnquiryNotification } from "@/lib/email";
+import { recordEnquiry } from "@/lib/enquiries";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { isPlanKind, planName } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
@@ -28,12 +29,21 @@ export async function requestEnrolment(
   });
   if (!user) return { error: "Please log in again." };
 
-  await sendEnquiryNotification({
-    name: user.name,
-    phone: user.phone ?? "",
-    email: user.email,
-    message: `Enrolment request: ${planName(plan, examDisplayName(exam))}. Registered exam: ${user.targetExam ?? "not set"}.`,
-  });
+  const message = `Enrolment request: ${planName(plan, examDisplayName(exam))}. Registered exam: ${user.targetExam ?? "not set"}.`;
+  await Promise.all([
+    sendEnquiryNotification({ name: user.name, phone: user.phone ?? "", email: user.email, message }),
+    recordEnquiry({
+      kind: "ENROLMENT",
+      name: user.name,
+      phone: user.phone ?? "",
+      email: user.email,
+      message,
+      plan,
+      examSlug: exam.slug,
+      page: `/${plan === "course" ? "courses" : "test-series"}/${exam.slug}`,
+      userId: session.user.id,
+    }),
+  ]);
 
   return { success: true };
 }

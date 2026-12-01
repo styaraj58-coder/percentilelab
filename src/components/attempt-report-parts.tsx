@@ -84,7 +84,7 @@ export function WeakTopics({ topics }: { topics: AttemptReport["weakTopics"] }) 
       <h2 className="text-lg font-semibold text-brand-navy">Weak topics</h2>
       <p className="mt-1 text-sm text-brand-ink/60">Topics where your accuracy fell below 60% (topics with at least 3 questions in this test).</p>
       <div className="mt-4 overflow-x-auto rounded-xl border border-black/5 bg-white">
-        <table className="w-full min-w-[420px] text-left text-sm">
+        <table className="w-full text-left text-sm">
           <thead className="border-b border-black/5 bg-brand-cream/60 text-xs uppercase tracking-wide text-brand-ink/50">
             <tr>
               <th className="px-5 py-3 font-medium">Topic</th>

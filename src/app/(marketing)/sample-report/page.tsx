@@ -103,7 +103,7 @@ export default async function SampleReportPage() {
         </p>
         {slowestWrong.length > 0 && (
           <div className="mt-4 overflow-x-auto rounded-xl border border-black/5 bg-white">
-            <table className="w-full min-w-[420px] text-left text-sm">
+            <table className="w-full text-left text-sm">
               <caption className="px-5 pt-4 text-left text-xs font-semibold uppercase tracking-wide text-brand-ink/50">
                 Longest time spent on a wrong answer
               </caption>

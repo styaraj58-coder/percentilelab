@@ -38,6 +38,7 @@ model User {
   feedback     Feedback[]
   passwordResetTokens PasswordResetToken[]
   bankQuestionsCreated BankQuestion[] @relation("BankQuestionCreatedBy")
+  enquiries    Enquiry[]
 }
 
 // Forgot-password flow: a short-lived, single-use token emailed to the
@@ -291,4 +292,29 @@ model Feedback {
 
   @@index([userId])
   @@index([createdAt])
+}
+
+// Course enquiries (the Enquire Now form) and enrolment requests (the Enrol
+// button on a course or test-series page). The team is emailed each one;
+// keeping them here lets the admin dashboard count them by exam.
+model Enquiry {
+  id        String   @id @default(cuid())
+  // "ENQUIRY" or "ENROLMENT"
+  kind      String
+  // "course" or "test-series", for enrolment requests
+  plan      String?
+  // Exam slug from exam-data.ts, when it is known
+  examSlug  String?
+  name      String
+  phone     String
+  email     String?
+  message   String?
+  // The page it was sent from
+  page      String?
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+
+  @@index([kind, createdAt])
+  @@index([examSlug])
 }

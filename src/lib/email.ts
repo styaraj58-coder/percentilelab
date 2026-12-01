@@ -8,8 +8,8 @@ export async function sendNewStudentNotification(student: {
   name: string;
   email: string;
   phone: string;
-  college: string;
-  course: string;
+  college?: string;
+  course?: string;
   targetExam: string;
   signedUpFor?: string;
 }) {
@@ -33,8 +33,8 @@ export async function sendNewStudentNotification(student: {
         `Name: ${student.name}`,
         `Email: ${student.email}`,
         `Phone: ${student.phone}`,
-        `College: ${student.college}`,
-        `Course: ${student.course}`,
+        `College: ${student.college || "not given yet"}`,
+        `Course: ${student.course || "not given yet"}`,
         `Target exam: ${student.targetExam}`,
         ...(student.signedUpFor ? [`Came from: ${student.signedUpFor} page (may want to enrol)`] : []),
         `Signed up: ${new Date().toLocaleString()}`,

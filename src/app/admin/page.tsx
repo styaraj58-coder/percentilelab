@@ -4,9 +4,17 @@ import Link from "next/link";
 import { istDate, istDateTime } from "@/lib/admin-format";
 import { prisma } from "@/lib/prisma";
 
+import { ExamFunnel } from "./exam-funnel";
+
 export const metadata: Metadata = { title: "Admin | Percentile Lab" };
 
-export default async function AdminOverviewPage() {
+export default async function AdminOverviewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ days?: string }>;
+}) {
+  const { days: daysParam } = await searchParams;
+  const days = daysParam === "7" || daysParam === "30" ? Number(daysParam) : null;
   const startOfToday = new Date();
   startOfToday.setHours(0, 0, 0, 0);
   const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
@@ -114,6 +122,8 @@ export default async function AdminOverviewPage() {
           </div>
         ))}
       </div>
+
+      <ExamFunnel days={days} />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-5">
         <section className="rounded-xl border border-black/5 bg-white p-6 lg:col-span-2">

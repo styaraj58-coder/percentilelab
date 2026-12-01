@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { startTransition, useState, type FormEvent } from "react";
+
+import { loginAction } from "@/app/(marketing)/login/actions";
 
 import type { PlanKind } from "@/lib/plans";
 import { MBA_ENTRANCE_EXAMS } from "@/lib/validation";
@@ -27,23 +29,16 @@ export function RegisterForm({
     setError(null);
 
     const formData = new FormData(event.currentTarget);
+    const email = formData.get("email");
     const password = formData.get("password");
-    const confirmPassword = formData.get("confirmPassword");
-
-    if (password !== confirmPassword) {
-      setError("Passwords don't match.");
-      return;
-    }
 
     setPending(true);
 
     const payload = {
       name: formData.get("name"),
-      email: formData.get("email"),
+      email,
       password,
       phone: formData.get("phone"),
-      college: formData.get("college"),
-      course: formData.get("course"),
       targetExam: formData.get("targetExam"),
       ...(selected ? { interest: { plan: selected.plan, exam: selected.examSlug } } : {}),
     };
@@ -62,11 +57,23 @@ export function RegisterForm({
         return;
       }
 
-      router.push(
-        selected
-          ? `/login?registered=1&next=${encodeURIComponent(selected.returnTo)}`
-          : "/login?registered=1"
-      );
+      // Sign the new student straight in and take them where they were
+      // going - the course or test series they picked, or their dashboard.
+      const login = new FormData();
+      login.set("email", String(email));
+      login.set("password", String(password));
+      if (selected) login.set("next", selected.returnTo);
+      startTransition(async () => {
+        const result = await loginAction(undefined, login);
+        // Only reached if signing in did not redirect: fall back to the login page.
+        if (result?.error) {
+          router.push(
+            selected
+              ? `/login?registered=1&next=${encodeURIComponent(selected.returnTo)}`
+              : "/login?registered=1"
+          );
+        }
+      });
     } catch {
       setError("Something went wrong. Please try again.");
       setPending(false);
@@ -123,34 +130,6 @@ export function RegisterForm({
       </div>
 
       <div>
-        <label htmlFor="college" className="block text-sm font-medium text-brand-ink">
-          College
-        </label>
-        <input
-          id="college"
-          name="college"
-          type="text"
-          required
-          autoComplete="organization"
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="course" className="block text-sm font-medium text-brand-ink">
-          Course
-        </label>
-        <input
-          id="course"
-          name="course"
-          type="text"
-          required
-          placeholder="e.g. B.Com, B.E. Computer Science"
-          className={inputClass}
-        />
-      </div>
-
-      <div>
         <label htmlFor="targetExam" className="block text-sm font-medium text-brand-ink">
           MBA entrance exam
         </label>
@@ -189,33 +168,6 @@ export function RegisterForm({
           </button>
         </div>
         <p className="mt-1 text-xs text-brand-ink/50">At least 8 characters.</p>
-      </div>
-
-      <div>
-        <label
-          htmlFor="confirmPassword"
-          className="block text-sm font-medium text-brand-ink"
-        >
-          Confirm password
-        </label>
-        <div className="relative">
-          <input
-            id="confirmPassword"
-            name="confirmPassword"
-            type={showPassword ? "text" : "password"}
-            required
-            minLength={8}
-            autoComplete="new-password"
-            className={`${inputClass} pr-16`}
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword((v) => !v)}
-            className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-brand-navy hover:text-brand-gold"
-          >
-            {showPassword ? "Hide" : "Show"}
-          </button>
-        </div>
       </div>
 
       <button

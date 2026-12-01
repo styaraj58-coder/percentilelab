@@ -13,6 +13,7 @@ const navLinks = [
   { href: "/admin/users", label: "Students" },
   { href: "/admin/resources", label: "Resources" },
   { href: "/admin/blog", label: "Blog" },
+  { href: "/admin/enquiries", label: "Enquiries" },
   { href: "/admin/feedback", label: "Feedback" },
 ];
 
