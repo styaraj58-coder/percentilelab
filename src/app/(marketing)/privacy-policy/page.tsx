@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       eyebrow="Policies"
       title="Privacy policy"
-      updated="7 December 2026"
+      updated="6 December 2026"
       intro={
         <p>
           Percentile Lab (&ldquo;we&rdquo;) runs percentilelab.in and the
