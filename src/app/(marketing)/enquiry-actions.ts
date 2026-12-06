@@ -1,6 +1,7 @@
 "use server";
 
 import { auth } from "@/auth";
+import { getAttribution } from "@/lib/attribution-server";
 import { sendEnquiryNotification } from "@/lib/email";
 import { examSlugForTargetExam, examSlugFromPage, recordEnquiry } from "@/lib/enquiries";
 import { prisma } from "@/lib/prisma";
@@ -27,18 +28,20 @@ export async function submitEnquiry(
   // or else from a logged-in student's registered exam.
   const page = typeof formData.get("page") === "string" ? String(formData.get("page")) : null;
   const session = await auth();
+  const attribution = await getAttribution();
   const user = session?.user?.id
     ? await prisma.user.findUnique({ where: { id: session.user.id }, select: { id: true, targetExam: true } })
     : null;
 
   await Promise.all([
-    sendEnquiryNotification(parsed.data),
+    sendEnquiryNotification({ ...parsed.data, attribution }),
     recordEnquiry({
       kind: "ENQUIRY",
       ...parsed.data,
       examSlug: examSlugFromPage(page) ?? examSlugForTargetExam(user?.targetExam),
       page,
       userId: user?.id,
+      attribution,
     }),
   ]);
 

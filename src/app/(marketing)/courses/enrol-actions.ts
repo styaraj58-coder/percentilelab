@@ -1,11 +1,32 @@
 "use server";
 
 import { auth } from "@/auth";
+import { getAttribution } from "@/lib/attribution-server";
 import { sendEnquiryNotification } from "@/lib/email";
 import { recordEnquiry } from "@/lib/enquiries";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { isPlanKind, planName } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
+
+// A student's own first source, saved when they signed up - used when this
+// browser has no source cookie any more.
+function userAttribution(user: {
+  leadSource: string | null;
+  leadMedium: string | null;
+  referrerHost: string | null;
+  landingPage: string | null;
+  utmCampaign: string | null;
+}) {
+  return user.leadSource
+    ? {
+        source: user.leadSource,
+        medium: user.leadMedium ?? "none",
+        referrerHost: user.referrerHost ?? "",
+        landingPage: user.landingPage ?? "/",
+        utmCampaign: user.utmCampaign ?? "",
+      }
+    : null;
+}
 
 export type EnrolState = { error?: string; success?: boolean } | undefined;
 
@@ -25,13 +46,24 @@ export async function requestEnrolment(
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { name: true, email: true, phone: true, targetExam: true },
+    select: {
+      name: true,
+      email: true,
+      phone: true,
+      targetExam: true,
+      leadSource: true,
+      leadMedium: true,
+      referrerHost: true,
+      landingPage: true,
+      utmCampaign: true,
+    },
   });
   if (!user) return { error: "Please log in again." };
 
+  const attribution = (await getAttribution()) ?? (userAttribution(user));
   const message = `Enrolment request: ${planName(plan, examDisplayName(exam))}. Registered exam: ${user.targetExam ?? "not set"}.`;
   await Promise.all([
-    sendEnquiryNotification({ name: user.name, phone: user.phone ?? "", email: user.email, message }),
+    sendEnquiryNotification({ name: user.name, phone: user.phone ?? "", email: user.email, message, attribution }),
     recordEnquiry({
       kind: "ENROLMENT",
       name: user.name,
@@ -42,6 +74,7 @@ export async function requestEnrolment(
       examSlug: exam.slug,
       page: `/${plan === "course" ? "courses" : "test-series"}/${exam.slug}`,
       userId: session.user.id,
+      attribution,
     }),
   ]);
 

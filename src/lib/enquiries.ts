@@ -1,6 +1,7 @@
 // Saving course enquiries and enrolment requests so they can be counted by
 // exam. Saving is best effort: the team is emailed either way, so a database
 // hiccup never loses an enquiry or shows the student an error.
+import { attributionColumns, type Attribution } from "@/lib/attribution";
 import { exams } from "@/lib/exam-data";
 import { prisma } from "@/lib/prisma";
 import { EXAM_TARGET_EXAM } from "@/lib/site";
@@ -33,6 +34,8 @@ export async function recordEnquiry(data: {
   examSlug?: string | null;
   page?: string | null;
   userId?: string | null;
+  // Where the visitor first came from, if known.
+  attribution?: Attribution | null;
 }) {
   try {
     await prisma.enquiry.create({
@@ -46,6 +49,7 @@ export async function recordEnquiry(data: {
         examSlug: data.examSlug ?? null,
         page: data.page ? data.page.slice(0, 300) : null,
         userId: data.userId ?? null,
+        ...attributionColumns(data.attribution ?? null),
       },
     });
   } catch (error) {

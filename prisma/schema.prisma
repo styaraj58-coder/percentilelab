@@ -39,6 +39,13 @@ model User {
   passwordResetTokens PasswordResetToken[]
   bankQuestionsCreated BankQuestion[] @relation("BankQuestionCreatedBy")
   enquiries    Enquiry[]
+  // Where the visitor first came from (see src/lib/attribution.ts), saved
+  // when they sign up or send an enquiry. Null before tracking began.
+  leadSource   String?
+  leadMedium   String?
+  referrerHost String?
+  landingPage  String?
+  utmCampaign  String?
 }
 
 // Forgot-password flow: a short-lived, single-use token emailed to the
@@ -314,6 +321,13 @@ model Enquiry {
   userId    String?
   user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   createdAt DateTime @default(now())
+  // Where the visitor first came from (see src/lib/attribution.ts), saved
+  // when they sign up or send an enquiry. Null before tracking began.
+  leadSource   String?
+  leadMedium   String?
+  referrerHost String?
+  landingPage  String?
+  utmCampaign  String?
 
   @@index([kind, createdAt])
   @@index([examSlug])

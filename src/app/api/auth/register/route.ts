@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 
+import { attributionColumns } from "@/lib/attribution";
+import { getAttribution } from "@/lib/attribution-server";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { isPlanKind, planName } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
@@ -30,6 +32,7 @@ export async function POST(request: Request) {
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
+  const attribution = await getAttribution();
 
   // Public registration always creates a STUDENT account — admin accounts are
   // seeded separately (`npm run db:seed`) and never created via this endpoint.
@@ -43,6 +46,7 @@ export async function POST(request: Request) {
       college: college || null,
       course: course || null,
       targetExam,
+      ...attributionColumns(attribution),
     },
   });
 
@@ -52,7 +56,7 @@ export async function POST(request: Request) {
   const signedUpFor =
     interestExam && isPlanKind(interest?.plan) ? planName(interest.plan, examDisplayName(interestExam)) : undefined;
 
-  await sendNewStudentNotification({ name, email, phone, college, course, targetExam, signedUpFor });
+  await sendNewStudentNotification({ name, email, phone, college, course, targetExam, signedUpFor, attribution });
 
   return NextResponse.json({ ok: true });
 }

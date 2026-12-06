@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { istDateTime } from "@/lib/admin-format";
+import { describeSource } from "@/lib/attribution";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { planName, isPlanKind } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
@@ -109,6 +110,12 @@ export default async function AdminEnquiriesPage({
                 <p className="mt-2 whitespace-pre-line text-sm text-brand-ink/80">{q.message}</p>
               )}
               {q.page && <p className="mt-2 text-xs text-brand-ink/50">Sent from {q.page}</p>}
+              {q.leadSource && (
+                <p className="mt-1 text-xs text-brand-ink/50">
+                  Found us via {describeSource(q.leadSource, q.leadMedium)}
+                  {q.referrerHost ? ` (${q.referrerHost})` : ""}, first saw {q.landingPage ?? "/"}
+                </p>
+              )}
             </div>
           ))}
           {enquiries.length === PAGE_SIZE && (

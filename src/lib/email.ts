@@ -1,5 +1,17 @@
 import { Resend } from "resend";
 
+import { describeSource, type Attribution } from "@/lib/attribution";
+
+// "Found us via: google (organic), landed on /blog/..." for the team's emails.
+function sourceLines(attribution?: Attribution | null) {
+  if (!attribution) return [];
+  return [
+    `Found us via: ${describeSource(attribution.source, attribution.medium)}${attribution.referrerHost ? ` (${attribution.referrerHost})` : ""}`,
+    `First page seen: ${attribution.landingPage}`,
+    ...(attribution.utmCampaign ? [`Campaign: ${attribution.utmCampaign}`] : []),
+  ];
+}
+
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
@@ -12,6 +24,7 @@ export async function sendNewStudentNotification(student: {
   course?: string;
   targetExam: string;
   signedUpFor?: string;
+  attribution?: Attribution | null;
 }) {
   const notifyEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
   if (!resend || !notifyEmail) {
@@ -37,6 +50,7 @@ export async function sendNewStudentNotification(student: {
         `Course: ${student.course || "not given yet"}`,
         `Target exam: ${student.targetExam}`,
         ...(student.signedUpFor ? [`Came from: ${student.signedUpFor} page (may want to enrol)`] : []),
+        ...sourceLines(student.attribution),
         `Signed up: ${new Date().toLocaleString()}`,
       ].join("\n"),
     });
@@ -51,6 +65,7 @@ export async function sendEnquiryNotification(enquiry: {
   phone: string;
   email?: string;
   message?: string;
+  attribution?: Attribution | null;
 }) {
   const notifyEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
   if (!resend || !notifyEmail) {
@@ -72,6 +87,7 @@ export async function sendEnquiryNotification(enquiry: {
         `Phone: ${enquiry.phone}`,
         enquiry.email ? `Email: ${enquiry.email}` : null,
         enquiry.message ? `Message: ${enquiry.message}` : null,
+        ...sourceLines(enquiry.attribution),
         `Submitted: ${new Date().toLocaleString()}`,
       ]
         .filter(Boolean)

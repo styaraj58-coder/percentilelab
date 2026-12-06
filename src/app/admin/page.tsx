@@ -5,6 +5,7 @@ import { istDate, istDateTime } from "@/lib/admin-format";
 import { prisma } from "@/lib/prisma";
 
 import { ExamFunnel } from "./exam-funnel";
+import { SourceFunnel } from "./source-funnel";
 
 export const metadata: Metadata = { title: "Admin | Percentile Lab" };
 
@@ -124,6 +125,7 @@ export default async function AdminOverviewPage({
       </div>
 
       <ExamFunnel days={days} />
+      <SourceFunnel days={days} />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-5">
         <section className="rounded-xl border border-black/5 bg-white p-6 lg:col-span-2">

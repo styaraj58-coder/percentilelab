@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       eyebrow="Policies"
       title="Privacy policy"
-      updated="1 December 2026"
+      updated="6 December 2026"
       intro={
         <p>
           Percentile Lab (&ldquo;we&rdquo;) runs percentilelab.in and the
@@ -55,6 +55,12 @@ export default function PrivacyPolicyPage() {
               <li>
                 <strong>Feedback:</strong> what you write in the feedback form,
                 and how (or whether) you allow us to publish it.
+              </li>
+              <li>
+                <strong>How you found us:</strong> the site or page that sent
+                you to us (for example a Google search or an Instagram link) and
+                the first page you saw, saved with your sign-up or enquiry so we
+                know which of our channels work.
               </li>
               <li>
                 <strong>Technical data:</strong> a login cookie that keeps you
@@ -134,9 +140,13 @@ export default function PrivacyPolicyPage() {
           title: "Cookies",
           body: (
             <p>
-              We use one essential cookie to keep you logged in. We do not use
-              advertising or tracking cookies. The site may also save its own
-              files on your device so it loads faster and works as an app.
+              We use one essential cookie to keep you logged in, and one small
+              cookie of our own that remembers which site or page first brought
+              you here, for up to 60 days, so we can see which of our channels
+              work. It holds no personal data and is not shared with anyone. We
+              do not use advertising cookies or third-party trackers. The site
+              may also save its own files on your device so it loads faster and
+              works as an app.
             </p>
           ),
         },
