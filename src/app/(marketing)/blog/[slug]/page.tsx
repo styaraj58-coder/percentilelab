@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { auth } from "@/auth";
+import { ArticleCta, ArticleInlineCta, ArticleSideCta } from "@/components/article-cta";
 import { BlogContent, extractHeadings } from "@/components/blog-content";
 import { JsonLd } from "@/components/json-ld";
+import { examForPost } from "@/lib/blog-exam";
 import { prisma } from "@/lib/prisma";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -50,12 +53,17 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const headings = extractHeadings(post.content);
-  const related = await prisma.blogPost.findMany({
-    where: { published: true, id: { not: post.id } },
-    orderBy: { createdAt: "desc" },
-    take: 5,
-    select: { id: true, slug: true, title: true, authorName: true, createdAt: true },
-  });
+  const exam = examForPost(post.slug);
+  const [session, related] = await Promise.all([
+    auth(),
+    prisma.blogPost.findMany({
+      where: { published: true, id: { not: post.id } },
+      orderBy: { createdAt: "desc" },
+      take: 5,
+      select: { id: true, slug: true, title: true, authorName: true, createdAt: true },
+    }),
+  ]);
+  const loggedIn = Boolean(session?.user);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -141,24 +149,17 @@ export default async function BlogPostPage({ params }: Props) {
           )}
 
           <div className="mt-8">
-            <BlogContent content={post.content} />
+            <BlogContent content={post.content} inlineSlot={<ArticleInlineCta exam={exam} />} />
           </div>
 
-          <div className="mt-14 rounded-2xl border border-black/5 bg-brand-cream p-6 text-center">
-            <p className="font-semibold text-brand-navy">
-              Ready to put this into practice?
-            </p>
-            <Link
-              href="/tests"
-              className="mt-4 inline-block rounded-md bg-brand-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-light"
-            >
-              Take a mock test
-            </Link>
-          </div>
+          <ArticleCta exam={exam} loggedIn={loggedIn} />
         </article>
 
-        {related.length > 0 && (
-          <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <div className="hidden lg:block">
+            <ArticleSideCta exam={exam} loggedIn={loggedIn} />
+          </div>
+          {related.length > 0 && (
             <div className="rounded-2xl border border-black/10 bg-white p-6">
               <p className="text-lg font-bold text-brand-navy">
                 Related <span className="text-brand-gold">blogs</span>
@@ -181,8 +182,8 @@ export default async function BlogPostPage({ params }: Props) {
                 ))}
               </ul>
             </div>
-          </aside>
-        )}
+          )}
+        </aside>
       </div>
     </div>
   );

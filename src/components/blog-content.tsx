@@ -67,10 +67,19 @@ export function extractHeadings(content: string) {
     });
 }
 
-export function BlogContent({ content }: { content: string }) {
+export function BlogContent({
+  content,
+  inlineSlot,
+}: {
+  content: string;
+  // Shown just before the middle section heading of a long article.
+  inlineSlot?: React.ReactNode;
+}) {
   const blocks = splitBlocks(content);
   const headings = extractHeadings(content);
   let headingIndex = 0;
+  // Long enough to have a middle: at least 6 sections.
+  const slotBeforeHeading = inlineSlot && headings.length >= 6 ? Math.floor(headings.length / 2) : -1;
 
   return (
     <div className="space-y-5 leading-relaxed text-brand-ink/85">
@@ -165,8 +174,9 @@ export function BlogContent({ content }: { content: string }) {
           );
         }
         if (block.startsWith("## ")) {
+          const showSlot = headingIndex === slotBeforeHeading;
           const id = headings[headingIndex++]?.id;
-          return (
+          const heading = (
             <h2
               key={i}
               id={id}
@@ -174,6 +184,14 @@ export function BlogContent({ content }: { content: string }) {
             >
               {renderInline(block.slice(3))}
             </h2>
+          );
+          return showSlot ? (
+            <div key={i} className="space-y-5">
+              {inlineSlot}
+              {heading}
+            </div>
+          ) : (
+            heading
           );
         }
 
