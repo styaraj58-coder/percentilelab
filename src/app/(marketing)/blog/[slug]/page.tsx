@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Blog | Percentile Lab" };
 
   return {
-    title: `${post.title} | Percentile Lab`,
+    // Google shows about 60 characters of a title: add the brand only when it fits.
+    title: `${post.title} | ${SITE_NAME}`.length <= 62 ? `${post.title} | ${SITE_NAME}` : post.title,
     description: post.excerpt ?? undefined,
     authors: [{ name: post.authorName }],
     alternates: { canonical: `/blog/${post.slug}` },

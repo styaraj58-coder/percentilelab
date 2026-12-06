@@ -57,7 +57,8 @@ export const mainNav: NavItem[] = [
         links: [
           { href: "/sample-test", label: "10 free questions (no signup)" },
           { href: "/practice-questions", label: "Free practice questions" },
-          { href: "/tools/score-calculator", label: "Score calculator" },
+          { href: "/tools/mba-cet-score-calculator", label: "MBA CET score calculator" },
+          { href: "/tools/percentile-calculator", label: "Percentile calculator" },
           { href: "/blog", label: "Preparation articles" },
           { href: "/resources", label: "All free prep" },
         ],

@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { buildExamFaqs } from "@/lib/exam-faq";
 import { prisma } from "@/lib/prisma";
+import { calculatorPath } from "@/lib/score-rules";
 import { EXAM_TARGET_EXAM, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getPublishedTests, summariseTests } from "@/lib/tests-data";
 
@@ -233,7 +234,7 @@ export default async function ExamLandingPage({ params }: Props) {
 
       <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-black/5 bg-white p-6 text-sm">
         <Link
-          href={`/tools/score-calculator?exam=${exam.slug}`}
+          href={calculatorPath(exam.slug)}
           className="font-semibold text-brand-navy hover:text-brand-gold"
         >
           {name} score calculator &rarr;

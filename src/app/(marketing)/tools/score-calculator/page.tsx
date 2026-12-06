@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+
+import { calculatorPath, SCORE_RULES } from "@/lib/score-rules";
 
 import { ScoreCalculator } from "./score-calculator";
 
@@ -15,6 +19,8 @@ export default async function ScoreCalculatorPage({
   searchParams: Promise<{ exam?: string }>;
 }) {
   const { exam } = await searchParams;
+  // /tools/score-calculator?exam=cat is now the CAT calculator's own page.
+  if (exam && SCORE_RULES.some((r) => r.slug === exam)) redirect(calculatorPath(exam));
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 [&>*]:max-w-3xl">
@@ -33,6 +39,22 @@ export default async function ScoreCalculatorPage({
       <div className="mt-8">
         <ScoreCalculator initialSlug={exam} />
       </div>
+
+      <p className="mt-6 text-sm text-brand-ink/70">
+        Pages for each exam:{" "}
+        {SCORE_RULES.map((r, i) => (
+          <span key={r.slug}>
+            {i > 0 && " · "}
+            <Link href={calculatorPath(r.slug)} className="font-semibold text-brand-navy hover:text-brand-gold">
+              {r.slug === "mah-cet" ? "MBA CET" : r.name}
+            </Link>
+          </span>
+        ))}
+        {" · "}
+        <Link href="/tools/percentile-calculator" className="font-semibold text-brand-navy hover:text-brand-gold">
+          Percentile calculator
+        </Link>
+      </p>
     </div>
   );
 }

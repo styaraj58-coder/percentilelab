@@ -12,7 +12,8 @@ const prepareLinks = [
   { href: "/sample-report", label: "Sample report" },
   { href: "/sample-test", label: "10 free questions" },
   { href: "/practice-questions", label: "Practice questions" },
-  { href: "/tools/score-calculator", label: "Score calculator" },
+  { href: "/tools/mba-cet-score-calculator", label: "MBA CET score calculator" },
+  { href: "/tools/percentile-calculator", label: "Percentile calculator" },
   { href: "/resources", label: "Free prep" },
 ];
 

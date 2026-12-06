@@ -3,60 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-// Marking rules come from each exam's published scheme (see exam-data.ts).
-// CAT scores MCQs and type-in-the-answer (TITA) questions separately: wrong
-// MCQs lose a mark, wrong TITAs lose nothing.
-type Group = { key: string; label: string; correctMarks: number; wrongMarks: number };
-type Rule = {
-  slug: string;
-  name: string;
-  total: number;
-  approxTotal?: boolean;
-  scheme: string;
-  groups: Group[];
-};
-
-const RULES: Rule[] = [
-  {
-    slug: "mah-cet",
-    name: "MAH-CET (MBA/MMS)",
-    total: 150,
-    scheme: "+1 per correct answer, no negative marking",
-    groups: [{ key: "all", label: "Questions", correctMarks: 1, wrongMarks: 0 }],
-  },
-  {
-    slug: "cat",
-    name: "CAT",
-    total: 68,
-    approxTotal: true,
-    scheme: "+3 per correct answer, -1 per wrong MCQ, no negative marking on TITA",
-    groups: [
-      { key: "mcq", label: "MCQs", correctMarks: 3, wrongMarks: 1 },
-      { key: "tita", label: "TITA (type-in answers)", correctMarks: 3, wrongMarks: 0 },
-    ],
-  },
-  {
-    slug: "mat",
-    name: "MAT",
-    total: 150,
-    scheme: "+1 per correct answer, -0.25 per wrong answer",
-    groups: [{ key: "all", label: "Questions", correctMarks: 1, wrongMarks: 0.25 }],
-  },
-  {
-    slug: "atma",
-    name: "ATMA",
-    total: 180,
-    scheme: "+1 per correct answer, -0.25 per wrong answer",
-    groups: [{ key: "all", label: "Questions", correctMarks: 1, wrongMarks: 0.25 }],
-  },
-  {
-    slug: "ug-bms-cet",
-    name: "UG BMS CET",
-    total: 100,
-    scheme: "+1 per correct answer, no negative marking",
-    groups: [{ key: "all", label: "Questions", correctMarks: 1, wrongMarks: 0 }],
-  },
-];
+import { SCORE_RULES as RULES } from "@/lib/score-rules";
 
 const inputClass =
   "mt-1 w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm focus:border-brand-navy focus:outline-none focus:ring-1 focus:ring-brand-navy";
@@ -71,9 +18,9 @@ function formatMarks(n: number) {
   return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
 }
 
-export function ScoreCalculator({ initialSlug }: { initialSlug?: string }) {
+export function ScoreCalculator({ initialSlug, fixedSlug }: { initialSlug?: string; fixedSlug?: string }) {
   const [slug, setSlug] = useState(
-    RULES.some((r) => r.slug === initialSlug) ? (initialSlug as string) : RULES[0].slug
+    RULES.some((r) => r.slug === (fixedSlug ?? initialSlug)) ? ((fixedSlug ?? initialSlug) as string) : RULES[0].slug
   );
   const [values, setValues] = useState<Record<string, string>>({});
 
@@ -107,21 +54,25 @@ export function ScoreCalculator({ initialSlug }: { initialSlug?: string }) {
 
   return (
     <div className="rounded-2xl border border-black/10 bg-white p-6 sm:p-8">
-      <label htmlFor="calc-exam" className="text-xs font-medium text-brand-ink/70">
-        Entrance exam
-      </label>
-      <select
-        id="calc-exam"
-        value={slug}
-        onChange={(e) => setSlug(e.target.value)}
-        className={`${inputClass} max-w-xs`}
-      >
-        {RULES.map((r) => (
-          <option key={r.slug} value={r.slug}>
-            {r.name}
-          </option>
-        ))}
-      </select>
+      {!fixedSlug && (
+        <>
+          <label htmlFor="calc-exam" className="text-xs font-medium text-brand-ink/70">
+            Entrance exam
+          </label>
+          <select
+            id="calc-exam"
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            className={`${inputClass} max-w-xs`}
+          >
+            {RULES.map((r) => (
+              <option key={r.slug} value={r.slug}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+        </>
+      )}
       <p className="mt-2 text-xs text-brand-ink/60">
         Marking scheme: {rule.scheme}.{" "}
         {rule.approxTotal

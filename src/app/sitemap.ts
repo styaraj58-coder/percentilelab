@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { exams } from "@/lib/exam-data";
 import { practiceCategories } from "@/lib/practice-questions";
 import { prisma } from "@/lib/prisma";
+import { calculatorPath, SCORE_RULES } from "@/lib/score-rules";
 
 const BASE_URL = "https://www.percentilelab.in";
 
@@ -30,6 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/sample-test",
     "/tests",
     "/tools/score-calculator",
+    "/tools/percentile-calculator",
+    ...SCORE_RULES.map((rule) => calculatorPath(rule.slug)),
   ];
 
   const pages: MetadataRoute.Sitemap = routes.map((route) => ({
