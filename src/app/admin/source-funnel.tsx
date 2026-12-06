@@ -3,14 +3,22 @@ import Link from "next/link";
 import { describeSource } from "@/lib/attribution";
 import { prisma } from "@/lib/prisma";
 
-type SourceCounts = { signups: number; tookTest: number; enquiries: number; enrolmentRequests: number; paid: number };
-const empty = (): SourceCounts => ({ signups: 0, tookTest: 0, enquiries: 0, enrolmentRequests: 0, paid: 0 });
+type SourceCounts = {
+  signups: number;
+  tookTest: number;
+  enquiries: number;
+  enrolmentRequests: number;
+  alertSignups: number;
+  paid: number;
+};
+const empty = (): SourceCounts => ({ signups: 0, tookTest: 0, enquiries: 0, enrolmentRequests: 0, alertSignups: 0, paid: 0 });
 
 const columns: { key: keyof SourceCounts; label: string; note: string }[] = [
   { key: "signups", label: "Sign-ups", note: "students who created an account" },
   { key: "tookTest", label: "Took a test", note: "of them, submitted at least one test" },
   { key: "enquiries", label: "Enquiries", note: "Enquire Now forms" },
   { key: "enrolmentRequests", label: "Enrol requests", note: "Enrol button on a course or test-series page" },
+  { key: "alertSignups", label: "Alert sign-ups", note: "left a WhatsApp number or email for date alerts" },
   { key: "paid", label: "Paid", note: "of the sign-ups, students with paid access (Premium) now" },
 ];
 
@@ -60,6 +68,7 @@ export async function SourceFunnel({ days }: { days: number | null }) {
   for (const e of enquiries) {
     const row = sourceRow(labelOf(e.leadSource, e.leadMedium));
     if (e.kind === "ENROLMENT") row.enrolmentRequests += 1;
+    else if (e.kind === "ALERT") row.alertSignups += 1;
     else row.enquiries += 1;
     if (e.landingPage) pageRow(e.landingPage).enquiries += 1;
   }
@@ -89,7 +98,7 @@ export async function SourceFunnel({ days }: { days: number | null }) {
         <p className="mt-4 text-sm text-brand-ink/60">No sign-ups or enquiries in this period.</p>
       ) : (
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="border-b border-black/5 text-xs uppercase tracking-wide text-brand-ink/50">
               <tr>
                 <th className="py-2 pr-3 font-semibold">Source</th>

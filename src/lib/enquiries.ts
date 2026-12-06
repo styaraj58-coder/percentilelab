@@ -6,7 +6,9 @@ import { exams } from "@/lib/exam-data";
 import { prisma } from "@/lib/prisma";
 import { EXAM_TARGET_EXAM } from "@/lib/site";
 
-export type EnquiryKind = "ENQUIRY" | "ENROLMENT";
+// ENQUIRY: Enquire Now / call-back forms. ENROLMENT: the Enrol button.
+// ALERT: a WhatsApp number or email left for date alerts.
+export type EnquiryKind = "ENQUIRY" | "ENROLMENT" | "ALERT";
 
 // The exam a page belongs to: /exams/cat, /courses/mah-cet,
 // /test-series/atma, or any page with ?exam=<slug>.

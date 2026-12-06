@@ -4,7 +4,15 @@ import "./globals.css";
 
 import { JsonLd } from "@/components/json-ld";
 import { RegisterServiceWorker } from "@/components/register-service-worker";
-import { SITE_EMAIL, SITE_INSTAGRAM, SITE_LINKEDIN, SITE_NAME, SITE_PHONE, SITE_URL } from "@/lib/site";
+import {
+  SITE_EMAIL,
+  SITE_GOOGLE_VERIFICATION,
+  SITE_INSTAGRAM,
+  SITE_LINKEDIN,
+  SITE_NAME,
+  SITE_PHONE,
+  SITE_URL,
+} from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,6 +21,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.percentilelab.in"),
+  ...(SITE_GOOGLE_VERIFICATION ? { verification: { google: SITE_GOOGLE_VERIFICATION } } : {}),
   title: "Percentile Lab | MBA Entrance Exam Test Prep",
   description:
     "Practice mock tests for CAT, MAH-CET, MAT, ATMA, and more - timed exams with detailed percentile and section-wise analysis from Percentile Lab.",

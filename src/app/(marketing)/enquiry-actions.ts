@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { getAttribution } from "@/lib/attribution-server";
 import { sendEnquiryNotification } from "@/lib/email";
 import { examSlugForTargetExam, examSlugFromPage, recordEnquiry } from "@/lib/enquiries";
+import { exams } from "@/lib/exam-data";
 import { prisma } from "@/lib/prisma";
 import { enquirySchema } from "@/lib/validation";
 
@@ -27,6 +28,8 @@ export async function submitEnquiry(
   // The exam comes from the page it was sent from (a course or exam page),
   // or else from a logged-in student's registered exam.
   const page = typeof formData.get("page") === "string" ? String(formData.get("page")) : null;
+  // A form that asks for the exam (the sample test's call-back) sends it.
+  const chosenExam = exams.find((e) => e.slug === formData.get("exam"))?.slug ?? null;
   const session = await auth();
   const attribution = await getAttribution();
   const user = session?.user?.id
@@ -38,7 +41,7 @@ export async function submitEnquiry(
     recordEnquiry({
       kind: "ENQUIRY",
       ...parsed.data,
-      examSlug: examSlugFromPage(page) ?? examSlugForTargetExam(user?.targetExam),
+      examSlug: chosenExam ?? examSlugFromPage(page) ?? examSlugForTargetExam(user?.targetExam),
       page,
       userId: user?.id,
       attribution,

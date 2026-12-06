@@ -17,7 +17,7 @@ export default async function AdminEnquiriesPage({
   searchParams: Promise<{ kind?: string; exam?: string }>;
 }) {
   const { kind, exam } = await searchParams;
-  const kindFilter = kind === "ENQUIRY" || kind === "ENROLMENT" ? kind : undefined;
+  const kindFilter = kind === "ENQUIRY" || kind === "ENROLMENT" || kind === "ALERT" ? kind : undefined;
   const examFilter = exams.some((e) => e.slug === exam) ? exam : undefined;
 
   // Until the database update that adds the Enquiry table is applied, show a
@@ -57,6 +57,7 @@ export default async function AdminEnquiriesPage({
         <Link href={filterHref(undefined, examFilter)} className={chip(!kindFilter)}>All</Link>
         <Link href={filterHref("ENROLMENT", examFilter)} className={chip(kindFilter === "ENROLMENT")}>Enrol requests</Link>
         <Link href={filterHref("ENQUIRY", examFilter)} className={chip(kindFilter === "ENQUIRY")}>Enquiries</Link>
+        <Link href={filterHref("ALERT", examFilter)} className={chip(kindFilter === "ALERT")}>Date alerts</Link>
         <span className="mx-1 w-px bg-black/10" />
         <Link href={filterHref(kindFilter, undefined)} className={chip(!examFilter)}>Every exam</Link>
         {exams.map((e) => (
@@ -83,10 +84,14 @@ export default async function AdminEnquiriesPage({
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                      q.kind === "ENROLMENT" ? "bg-green-100 text-green-700" : "bg-brand-gold/15 text-brand-gold"
+                      q.kind === "ENROLMENT"
+                        ? "bg-green-100 text-green-700"
+                        : q.kind === "ALERT"
+                          ? "bg-blue-100 text-blue-700"
+                          : "bg-brand-gold/15 text-brand-gold"
                     }`}
                   >
-                    {q.kind === "ENROLMENT" ? "Enrol request" : "Enquiry"}
+                    {q.kind === "ENROLMENT" ? "Enrol request" : q.kind === "ALERT" ? "Date alerts" : "Enquiry"}
                   </span>
                   <span className="text-xs font-semibold text-brand-navy">
                     {q.kind === "ENROLMENT" && isPlanKind(q.plan)
@@ -98,15 +103,15 @@ export default async function AdminEnquiriesPage({
               </div>
               <p className="mt-2 text-sm font-medium text-brand-ink">{q.name}</p>
               <p className="text-sm text-brand-ink/70">
-                <a href={`tel:${q.phone}`} className="hover:text-brand-gold">{q.phone}</a>
+                {q.phone && <a href={`tel:${q.phone}`} className="hover:text-brand-gold">{q.phone}</a>}
                 {q.email && (
                   <>
-                    {" · "}
+                    {q.phone && " · "}
                     <a href={`mailto:${q.email}`} className="hover:text-brand-gold">{q.email}</a>
                   </>
                 )}
               </p>
-              {q.kind === "ENQUIRY" && q.message && (
+              {q.kind !== "ENROLMENT" && q.message && (
                 <p className="mt-2 whitespace-pre-line text-sm text-brand-ink/80">{q.message}</p>
               )}
               {q.page && <p className="mt-2 text-xs text-brand-ink/50">Sent from {q.page}</p>}

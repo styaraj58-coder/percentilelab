@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { DateAlertBox } from "@/components/date-alert-box";
 import { EnquireNow } from "@/components/enquire-now";
 import { JsonLd } from "@/components/json-ld";
 import { examDisplayName, exams } from "@/lib/exam-data";
@@ -195,6 +196,8 @@ export default async function ExamLandingPage({ params }: Props) {
           </>
         )}
       </section>
+
+      <DateAlertBox examSlug={exam.slug} className="mt-10 max-w-2xl" />
 
       <ExamDetails exam={exam} />
 

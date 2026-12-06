@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useActionState, useState, useTransition } from "react";
 
+import { DateAlertBox } from "@/components/date-alert-box";
 import { MathText } from "@/components/math-text";
+import { examDisplayName, exams } from "@/lib/exam-data";
 import { submitEnquiry } from "@/app/(marketing)/enquiry-actions";
 
 import { gradeSampleQuiz, type SampleGrade } from "./actions";
@@ -167,6 +169,8 @@ export function SampleQuiz({ questions }: { questions: SampleQuestion[] }) {
             </div>
           </div>
 
+          <DateAlertBox />
+
           <div className="rounded-2xl border border-black/10 bg-white p-6 sm:p-8">
             <h2 className="text-lg font-bold text-brand-navy">Get a call back</h2>
             <p className="mt-1 text-sm text-brand-ink/70">
@@ -202,11 +206,23 @@ export function SampleQuiz({ questions }: { questions: SampleQuestion[] }) {
                     className={inputClass}
                   />
                 </div>
-                <div className="sm:col-span-2">
+                <div>
                   <label htmlFor="lead-email" className="text-xs font-medium text-brand-ink/70">
                     Email (optional)
                   </label>
                   <input id="lead-email" name="email" type="email" className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="lead-exam" className="text-xs font-medium text-brand-ink/70">
+                    Your exam
+                  </label>
+                  <select id="lead-exam" name="exam" defaultValue="mah-cet" className={inputClass}>
+                    {exams.map((e) => (
+                      <option key={e.slug} value={e.slug}>
+                        {examDisplayName(e)}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 {leadState?.error && (
                   <p className="text-sm text-red-700 sm:col-span-2">{leadState.error}</p>

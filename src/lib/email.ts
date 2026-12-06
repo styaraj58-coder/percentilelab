@@ -61,6 +61,8 @@ export async function sendNewStudentNotification(student: {
 }
 
 export async function sendEnquiryNotification(enquiry: {
+  // What to call it in the subject, e.g. "date-alert sign-up"; default "enquiry".
+  label?: string;
   name: string;
   phone: string;
   email?: string;
@@ -79,9 +81,9 @@ export async function sendEnquiryNotification(enquiry: {
     await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL || "Percentile Lab <onboarding@resend.dev>",
       to: notifyEmail,
-      subject: `New enquiry: ${enquiry.name}`,
+      subject: `New ${enquiry.label ?? "enquiry"}: ${enquiry.name}`,
       text: [
-        "Someone submitted an enquiry from the website.",
+        `A new ${enquiry.label ?? "enquiry"} came in from the website.`,
         "",
         `Name: ${enquiry.name}`,
         `Phone: ${enquiry.phone}`,

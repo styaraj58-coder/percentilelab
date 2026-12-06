@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       eyebrow="Policies"
       title="Privacy policy"
-      updated="6 December 2026"
+      updated="7 December 2026"
       intro={
         <p>
           Percentile Lab (&ldquo;we&rdquo;) runs percentilelab.in and the
@@ -49,8 +49,11 @@ export default function PrivacyPolicyPage() {
                 spend on each question, your scores and when you took each test.
               </li>
               <li>
-                <strong>Enquiries and enrolment requests:</strong> the name,
-                phone, email and message you send, and the page you sent it from.
+                <strong>Enquiries, enrolment requests and date alerts:</strong> the
+                name, phone, email and message you send, the WhatsApp number or
+                email you give us to receive exam date alerts, and the page you
+                sent it from. We use a number or email given for alerts only to
+                send those alerts and new free mocks.
               </li>
               <li>
                 <strong>Feedback:</strong> what you write in the feedback form,

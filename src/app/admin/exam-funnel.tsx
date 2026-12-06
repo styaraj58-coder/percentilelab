@@ -10,6 +10,7 @@ type Counts = {
   testsCompleted: number;
   enquiries: number;
   enrolmentRequests: number;
+  alertSignups: number;
   paid: number;
 };
 
@@ -21,6 +22,7 @@ const columns: { key: keyof Counts; label: string; note: string }[] = [
   { key: "testsCompleted", label: "Tests completed", note: "submitted attempts on this exam's tests" },
   { key: "enquiries", label: "Enquiries", note: "Enquire Now forms, by page or student's exam" },
   { key: "enrolmentRequests", label: "Enrol requests", note: "Enrol button on a course or test-series page" },
+  { key: "alertSignups", label: "Alert sign-ups", note: "left a WhatsApp number or email for date alerts" },
   { key: "paid", label: "Paid", note: "students with paid access (Premium) now" },
 ];
 
@@ -49,7 +51,7 @@ export async function ExamFunnel({ days }: { days: number | null }) {
   const rows = new Map<string, Counts>(
     [...exams.map((e) => e.slug), OTHER].map((slug) => [
       slug,
-      { registered: 0, tookTest: 0, testsCompleted: 0, enquiries: 0, enrolmentRequests: 0, paid: 0 },
+      { registered: 0, tookTest: 0, testsCompleted: 0, enquiries: 0, enrolmentRequests: 0, alertSignups: 0, paid: 0 },
     ])
   );
   const row = (slug: string | null) => rows.get(slug ?? OTHER) ?? rows.get(OTHER)!;
@@ -67,6 +69,7 @@ export async function ExamFunnel({ days }: { days: number | null }) {
 
   for (const r of enquiryRows ?? []) {
     if (r.kind === "ENROLMENT") row(r.examSlug).enrolmentRequests += r._count._all;
+    else if (r.kind === "ALERT") row(r.examSlug).alertSignups += r._count._all;
     else row(r.examSlug).enquiries += r._count._all;
   }
 
@@ -116,7 +119,7 @@ export async function ExamFunnel({ days }: { days: number | null }) {
       )}
 
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[640px] text-left text-sm">
+        <table className="w-full min-w-[720px] text-left text-sm">
           <thead className="border-b border-black/5 text-xs uppercase tracking-wide text-brand-ink/50">
             <tr>
               <th className="py-2 pr-3 font-semibold">Exam</th>
