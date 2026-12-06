@@ -321,17 +321,17 @@ export const exams: ExamInfo[] = [
     fullName: "MAH BBA/BMS/BCA/BBM CET (Undergraduate)",
     conductedBy: "State CET Cell, Maharashtra",
     about:
-      "UG BMS CET is the state-level entrance test for admission to undergraduate management programs - BMS, BBA, BCA, BBM, and similar - at colleges across Maharashtra, including NM College, Mithibai, and Jai Hind. It's a shorter, simpler test than the MBA-level MAH-CET: no sectional cutoffs, no sectional time limits, and no negative marking, with a heavier weight on English and general reasoning than on quant.",
+      "UG BMS CET is the state-level entrance test for admission to undergraduate management programs - BMS, BBA, BCA, BBM, and similar - at colleges across Maharashtra, including NM College, Mithibai, and Jai Hind. It's a shorter test than the MBA-level MAH-CET: 100 questions in 120 minutes with no negative marking, and a heavier weight on English and reasoning than on general awareness and computers.",
     pattern: {
       mode: "Computer-based test (CBT)",
-      duration: "90 minutes",
+      duration: "120 minutes",
       totalQuestions: "100 MCQs",
-      markingScheme: "+1 per correct answer, no negative marking",
+      markingScheme: "+1 per correct answer (100 marks in all), no negative marking",
       sections: [
-        { name: "English Language", questions: "40 questions", detail: "Largest section by weight" },
+        { name: "English Language", questions: "30 questions", detail: "Joint largest section, with Reasoning" },
         { name: "Reasoning (Verbal & Arithmetic)", questions: "30 questions" },
-        { name: "General Knowledge & Awareness", questions: "15 questions" },
-        { name: "Computer Basics", questions: "15 questions" },
+        { name: "General Knowledge & Awareness", questions: "20 questions" },
+        { name: "Computer Basics", questions: "20 questions" },
       ],
     },
     syllabus: [
