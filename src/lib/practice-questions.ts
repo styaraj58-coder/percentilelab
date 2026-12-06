@@ -5,6 +5,12 @@ import { prisma } from "@/lib/prisma";
 // Public, crawlable practice-question pages. They only ever show questions
 // from published FREE-preview tests (the same pool as the sample test), so no
 // premium paper is exposed. Questions are grouped by the section they sit in.
+//
+// One more source: questions that were cut from the free Mock Test 1 when it
+// was shortened to the 2027 pattern. They were public before and now sit in
+// the question bank tagged "from-mock-test-1". Questions cut from any other
+// (paid) mock are never shown here.
+const FREE_MOCK_BANK_TAG = "from-mock-test-1";
 export type PracticeCategory = {
   slug: string;
   title: string;
@@ -93,12 +99,32 @@ async function loadCategoryQuestions(slug: string): Promise<PracticeQuestion[]> 
     },
   });
 
+  // Questions cut from the free Mock Test 1 (plain, single questions only).
+  // Bank sections are named "Verbal Ability & RC" etc., the same names the
+  // categories above list.
+  const bankRows = await prisma.bankQuestion.findMany({
+    where: {
+      tags: { has: FREE_MOCK_BANK_TAG },
+      usedInTestId: null,
+      setId: null,
+      imageUrl: null,
+      section: { in: category.sections },
+    },
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+    select: {
+      id: true,
+      text: true,
+      explanation: true,
+      options: { orderBy: { order: "asc" }, select: { text: true, imageUrl: true, isCorrect: true } },
+    },
+  });
+
   // The same sectional paper is stored once per exam, so drop repeated
   // questions (the earliest copy wins) and anything that doesn't render as
   // plain text with one clear answer.
   const seen = new Set<string>();
   const out: PracticeQuestion[] = [];
-  for (const q of rows) {
+  for (const q of [...rows, ...bankRows]) {
     const key = normalise(q.text);
     if (seen.has(key)) continue;
     if (q.text.length > 900) continue;

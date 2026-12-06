@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import { JsonLd } from "@/components/json-ld";
 import { MathText } from "@/components/math-text";
@@ -47,7 +47,9 @@ export default async function PracticeCategoryPage({ params, searchParams }: Pro
 
   const totalPages = Math.ceil(questions.length / PRACTICE_PAGE_SIZE);
   const page = parsePage((await searchParams).page);
-  if (page > totalPages) notFound();
+  // A page that no longer exists (the set got shorter) goes to the last page
+  // that does, so old search results and links still land somewhere useful.
+  if (page > totalPages) permanentRedirect(totalPages <= 1 ? `/practice-questions/${slug}` : `/practice-questions/${slug}?page=${totalPages}`);
 
   const start = (page - 1) * PRACTICE_PAGE_SIZE;
   const shown = questions.slice(start, start + PRACTICE_PAGE_SIZE);
