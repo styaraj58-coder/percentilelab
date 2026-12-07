@@ -5,11 +5,12 @@ import { notFound } from "next/navigation";
 import { DateAlertBox } from "@/components/date-alert-box";
 import { EnquireNow } from "@/components/enquire-now";
 import { JsonLd } from "@/components/json-ld";
+import { clipDescription } from "@/lib/seo";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { buildExamFaqs } from "@/lib/exam-faq";
 import { prisma } from "@/lib/prisma";
 import { calculatorPath } from "@/lib/score-rules";
-import { EXAM_TARGET_EXAM, SITE_NAME, SITE_URL } from "@/lib/site";
+import { EXAM_TARGET_EXAM, SITE_URL } from "@/lib/site";
 import { getPublishedTests, summariseTests } from "@/lib/tests-data";
 
 import { ExamDetails } from "../exam-details";
@@ -32,8 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!exam) return { title: "Exam not found | Percentile Lab" };
 
   const name = examDisplayName(exam);
-  const title = `${name} Mock Tests, Exam Pattern & Syllabus | ${SITE_NAME}`;
-  const description = `${name} - ${exam.fullName}: exam pattern, syllabus, top colleges, tentative dates and timed online mock tests with percentile and section-wise analysis.`;
+  const title = `${name} Exam Pattern, Syllabus and Mock Tests`;
+  const description = clipDescription(`${name} exam pattern, syllabus, dates, top colleges and timed mock tests with percentile and section-wise analysis.`);
 
   return {
     title,

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { calculatorPath, examSlugFromCalculator, SCORE_RULES } from "@/lib/score-rules";
 import { SITE_URL } from "@/lib/site";
+import { clipDescription } from "@/lib/seo";
 
 import { PercentileCalculator } from "../score-calculator/percentile-calculator";
 import { ScoreCalculator } from "../score-calculator/score-calculator";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!slug || !rule) return { title: "Calculator not found | Percentile Lab" };
   const name = searchName(slug);
   const title = `${name} Score Calculator 2027: Calculate Your Marks`;
-  const description = `Free ${name} score calculator: enter your correct and wrong answers to get your raw score using the real marking scheme (${rule.scheme}). Includes a percentile-from-rank calculator.`;
+  const description = clipDescription(`Free ${name} score calculator: enter correct and wrong answers to get your raw score under the real marking scheme. Includes a percentile calculator.`);
   return {
     title,
     description,

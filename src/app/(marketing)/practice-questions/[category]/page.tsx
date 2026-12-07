@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { clipDescription } from "@/lib/seo";
 
 import { JsonLd } from "@/components/json-ld";
 import { MathText } from "@/components/math-text";
@@ -31,8 +32,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const pageSuffix = page > 1 ? ` - Page ${page}` : "";
 
   return {
-    title: `Free ${category.title} Questions with Answers for MBA CET${pageSuffix} | Percentile Lab`,
-    description: `${questions.length} free ${category.title.toLowerCase()} practice questions with answers and explanations for MBA CET (MAH-CET), CAT, MAT and ATMA - ${category.topics}.`,
+    title: `Free ${category.title} Questions for MBA CET${pageSuffix}`,
+    description: clipDescription(`${questions.length} free ${category.title.toLowerCase()} questions with answers and explanations for MBA CET, CAT, MAT and ATMA.`),
     alternates: { canonical: page > 1 ? `/practice-questions/${slug}?page=${page}` : `/practice-questions/${slug}` },
   };
 }

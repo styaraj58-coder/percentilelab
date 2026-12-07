@@ -9,7 +9,7 @@ import { getPublishedTests, summariseTests } from "@/lib/tests-data";
 export const metadata: Metadata = {
   title: "Mock Tests | Percentile Lab",
   description:
-    "What mock tests Percentile Lab offers for CAT, MAH-CET, MAT, ATMA and UG BMS CET - full-length and sectional tests with percentile and section-wise analysis, taken inside your student portal.",
+    "Browse Percentile Lab's mock tests by exam: full-length mocks, sectional and diagnostic tests with percentile and section-wise analysis.",
   alternates: { canonical: "/tests" },
 };
 

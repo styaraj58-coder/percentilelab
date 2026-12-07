@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Free MBA CET Practice Questions with Answers | Percentile Lab",
   description:
-    "Free MBA CET (MAH-CET), CAT, MAT and ATMA practice questions with answers and explanations - quantitative aptitude, logical reasoning, verbal ability and general awareness.",
+    "Free MBA CET practice questions with answers and explanations: quantitative aptitude, logical reasoning, verbal ability and general awareness.",
   alternates: { canonical: "/practice-questions" },
 };
 

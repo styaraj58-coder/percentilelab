@@ -12,7 +12,7 @@ import { getTestimonials } from "@/lib/testimonials-data";
 export const metadata: Metadata = {
   title: "Courses & Pricing | Percentile Lab",
   description:
-    "Exam-specific prep courses for MAH-CET, CAT, MAT, ATMA and UG BMS CET with prices, plus a Test Series - live lectures, recordings, full-length mocks, sectional tests and doubt solving.",
+    "Live courses for MBA CET, CAT, MAT, ATMA and UG BMS CET with lectures, recordings, mocks and doubt solving. See prices and what each course includes.",
   alternates: { canonical: "/courses" },
 };
 

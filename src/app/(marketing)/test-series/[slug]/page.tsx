@@ -6,10 +6,11 @@ import { auth } from "@/auth";
 import { EnrolCta } from "@/components/enrol-cta";
 import { EnquireNow } from "@/components/enquire-now";
 import { JsonLd } from "@/components/json-ld";
+import { clipDescription } from "@/lib/seo";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { formatPrice, testSeries } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
-import { EXAM_TARGET_EXAM, SITE_NAME, SITE_URL } from "@/lib/site";
+import { EXAM_TARGET_EXAM, SITE_URL } from "@/lib/site";
 import { getPublishedTests, isDiagnosticTest, isSectionalTest, summariseTests } from "@/lib/tests-data";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!exam) return { title: "Test series not found | Percentile Lab" };
 
   const name = examDisplayName(exam);
-  const title = `${name} Test Series - Full-Length Mocks & Sectional Tests | ${SITE_NAME}`;
-  const description = `${name} test series: every full-length mock and sectional test listed by name, with percentile, section-wise and time-per-question analysis and explained answers.`;
+  const title = `${name} Test Series: Mocks and Sectional Tests`;
+  const description = clipDescription(`${name} test series: every full-length mock and sectional test listed by name, with percentile, section-wise and time-per-question analysis.`);
 
   return {
     title,

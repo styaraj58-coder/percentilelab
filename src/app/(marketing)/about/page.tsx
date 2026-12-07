@@ -6,7 +6,7 @@ import { faculty, founder, getQuestionBankStats, type Educator } from "@/lib/aca
 import { SITE_EMAIL, SITE_INSTAGRAM, SITE_LINKEDIN, SITE_PHONE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Percentile Lab - Founder, Teaching Approach and Question Quality",
+  title: "About Percentile Lab: Founder, Teaching and Question Quality",
   description:
     "Who builds Percentile Lab, how the mocks and analysis are designed, and how the question bank and written solutions are kept accurate.",
   alternates: { canonical: "/about" },

@@ -8,7 +8,7 @@ import { SITE_EMAIL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Refund Policy | Percentile Lab",
   description:
-    "When you can get a refund for a Percentile Lab live course (until 7 days after your batch starts) or the Test Series (within 7 days of payment), and how to ask for one.",
+    "When you can get a refund: live courses until 7 days after the batch starts, the Test Series within 7 days of payment if no paid test is submitted.",
   alternates: { canonical: "/refund-policy" },
 };
 

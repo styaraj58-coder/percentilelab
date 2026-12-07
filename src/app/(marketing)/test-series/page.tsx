@@ -7,7 +7,7 @@ import { EXAM_TARGET_EXAM } from "@/lib/site";
 import { getPublishedTests, summariseTests } from "@/lib/tests-data";
 
 export const metadata: Metadata = {
-  title: "Test Series for MBA CET, CAT, MAT, ATMA and UG BMS CET | Percentile Lab",
+  title: "Test Series for MBA CET, CAT, MAT, ATMA, UG BMS CET",
   description:
     "Choose your exam's test series: full-length mocks and sectional tests listed by name, with percentile, section-wise and time-per-question analysis.",
   alternates: { canonical: "/test-series" },

@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { EnrolCta } from "@/components/enrol-cta";
 import { EnquireNow } from "@/components/enquire-now";
 import { JsonLd } from "@/components/json-ld";
+import { clipDescription } from "@/lib/seo";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { courseDetailLabels, courseDetails, courseIncludes, coursePrices, formatPrice, REFUND_DAYS } from "@/lib/plans";
 import { EXAM_TARGET_EXAM, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = examDisplayName(exam);
   const price = coursePrices[exam.slug];
   const title = `${name} Preparation Course${price != null ? ` - ${formatPrice(price)}` : ""} | ${SITE_NAME}`;
-  const description = `${name} preparation course: live lectures, recordings, full-length mocks, sectional tests, doubt solving and percentile analysis. See what is included, the batch details and how to enrol.`;
+  const description = clipDescription(`${name} preparation course: live lectures, recordings, mocks and doubt solving. See what is included, batch details and how to enrol.`);
 
   return {
     title,

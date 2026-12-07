@@ -20,7 +20,7 @@ const getResources = unstable_cache(
 export const metadata: Metadata = {
   title: "Free MBA Entrance Exam Preparation | Percentile Lab",
   description:
-    "Free preparation for MBA CET, CAT, MAT, ATMA and UG BMS CET: 10 sample questions with solutions, practice questions, a score calculator, articles and study material.",
+    "Free MBA entrance exam preparation: 10 sample questions with solutions, practice questions, a score calculator, articles and study material.",
   alternates: { canonical: "/resources" },
 };
 

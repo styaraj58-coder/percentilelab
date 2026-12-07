@@ -7,9 +7,9 @@ import { calculatorPath, SCORE_RULES } from "@/lib/score-rules";
 import { ScoreCalculator } from "./score-calculator";
 
 export const metadata: Metadata = {
-  title: "MBA Entrance Exam Score Calculator - MAH-CET, CAT, MAT, ATMA, UG BMS CET | Percentile Lab",
+  title: "MBA Entrance Exam Score Calculator: MAH-CET, CAT, MAT, ATMA",
   description:
-    "Free score calculator for MAH-CET, CAT, MAT, ATMA and UG BMS CET. Enter your correct and wrong answers to get your raw score using each exam's real marking scheme.",
+    "Free score calculator for MBA CET, CAT, MAT, ATMA and UG BMS CET: enter correct and wrong answers to get your raw score with each exam's marking scheme.",
   alternates: { canonical: "/tools/score-calculator" },
 };
 

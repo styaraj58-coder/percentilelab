@@ -9,7 +9,7 @@ import { PercentileCalculator } from "../score-calculator/percentile-calculator"
 
 const title = "MBA Percentile Calculator: Percentile from Rank";
 const description =
-  "Free MBA percentile calculator: enter your rank and the number of candidates to get your percentile, or find the rank you need for a target percentile. For MBA CET, CAT, MAT and ATMA.";
+  "Free MBA percentile calculator: enter your rank and the number of candidates to get your percentile, or the rank you need for a target percentile.";
 
 export const metadata: Metadata = {
   title,

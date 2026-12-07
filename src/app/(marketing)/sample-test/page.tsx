@@ -6,9 +6,9 @@ import { prisma } from "@/lib/prisma";
 import { SampleQuiz, type SampleQuestion } from "./sample-quiz";
 
 export const metadata: Metadata = {
-  title: "Free Sample Test - 10 Practice Questions, No Signup | Percentile Lab",
+  title: "Free Sample Test: 10 MBA Practice Questions, No Signup",
   description:
-    "Try 10 free management entrance practice questions - quant, reasoning and verbal ability - with instant results and a written explanation for every question. No signup needed.",
+    "Try 10 free MBA entrance practice questions - quant, reasoning and verbal - with instant results and a written explanation for each. No signup.",
   alternates: { canonical: "/sample-test" },
 };
 
