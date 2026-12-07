@@ -254,16 +254,16 @@ export const exams: ExamInfo[] = [
     fullName: "AIMS Test for Management Admissions",
     conductedBy: "Association of Indian Management Schools (AIMS)",
     about:
-      "ATMA is a national-level exam conducted several times a year and accepted by a wide network of AIMS-member B-schools. It follows a straightforward three-section format split into two equal halves, with a short break in between, and rewards balanced, all-round preparation over depth in any one area.",
+      "ATMA is a national-level exam conducted several times a year and accepted by a wide network of AIMS-member B-schools. It has six timed sections of 30 questions each - two each of analytical reasoning, verbal and quantitative skills - with 30 minutes per section, and rewards balanced, all-round preparation over depth in any one area.",
     pattern: {
       mode: "Computer-based test (CBT)",
-      duration: "180 minutes (two parts of 90 minutes each, with a break)",
+      duration: "180 minutes (six sections of 30 minutes each)",
       totalQuestions: "180 questions",
       markingScheme: "+1 for correct, -0.25 for wrong answer",
       sections: [
-        { name: "Analytical Reasoning Skills", questions: "60 questions" },
-        { name: "Verbal Skills", questions: "60 questions" },
-        { name: "Quantitative Skills", questions: "60 questions" },
+        { name: "Analytical Reasoning Skills", questions: "60 questions", detail: "Two sections of 30 questions" },
+        { name: "Verbal Skills", questions: "60 questions", detail: "Two sections of 30 questions" },
+        { name: "Quantitative Skills", questions: "60 questions", detail: "Two sections of 30 questions" },
       ],
     },
     syllabus: [
