@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { auth } from "@/auth";
 import { ArticleCta, ArticleInlineCta, ArticleSideCta } from "@/components/article-cta";
-import { BlogContent, extractHeadings } from "@/components/blog-content";
+import { BlogContent, extractFaqs, extractHeadings } from "@/components/blog-content";
 import { JsonLd } from "@/components/json-ld";
 import { examForPost } from "@/lib/blog-exam";
 import { prisma } from "@/lib/prisma";
@@ -54,6 +54,8 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const headings = extractHeadings(post.content);
+  const faqs = extractFaqs(post.content);
+  const wasUpdated = post.updatedAt.toDateString() !== post.createdAt.toDateString();
   const exam = examForPost(post.slug);
   const [session, related] = await Promise.all([
     auth(),
@@ -77,11 +79,24 @@ export default async function BlogPostPage({ params }: Props) {
           image: post.coverImageUrl ? [post.coverImageUrl] : undefined,
           datePublished: post.createdAt.toISOString(),
           dateModified: post.updatedAt.toISOString(),
-          author: { "@type": "Person", name: post.authorName },
+          author: { "@type": "Person", name: post.authorName, url: `${SITE_URL}/about` },
           publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
         }}
       />
+      {faqs.length > 0 && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }}
+        />
+      )}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -109,6 +124,12 @@ export default async function BlogPostPage({ params }: Props) {
             By <span className="font-semibold text-brand-navy">{post.authorName}</span>
             <span className="mx-2 text-brand-ink/30">|</span>
             {formatDate(post.createdAt)}
+            {wasUpdated && (
+              <>
+                <span className="mx-2 text-brand-ink/30">|</span>
+                Updated {formatDate(post.updatedAt)}
+              </>
+            )}
           </p>
 
           {post.coverImageUrl && (

@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 //   - bullet item (consecutive lines form one list)
 //   1. numbered item (consecutive lines form one list)
 //   | a | b |  then  |---|---|  then rows: a table
+//   > **Quick answer:** text         a highlighted summary callout
 //   ![alt text](https://image-url)   (on its own line)
 //   **bold**, *italic*, [link text](https://url) inside any text
 //   [link text](/courses) links to a page on this site (opens in the same tab)
@@ -52,6 +53,39 @@ function headingSlug(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
 }
 
+// Question and answer pairs from a post's FAQ section (an "## ...FAQ..." or
+// "## ...Frequently Asked..." heading with "### question" subheadings), for
+// the FAQPage markup on the post page.
+export function extractFaqs(content: string) {
+  const blocks = splitBlocks(content);
+  const faqs: { question: string; answer: string }[] = [];
+  let inFaq = false;
+  let current: { question: string; answer: string[] } | null = null;
+  const flush = () => {
+    if (current && current.answer.length) faqs.push({ question: current.question, answer: current.answer.join(" ") });
+    current = null;
+  };
+  for (const block of blocks) {
+    if (block.startsWith("## ")) {
+      flush();
+      inFaq = /faq|frequently asked/i.test(block);
+    } else if (inFaq && block.startsWith("### ")) {
+      flush();
+      current = { question: block.slice(4).replace(/\*/g, "").trim(), answer: [] };
+    } else if (inFaq && current) {
+      current.answer.push(
+        block
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+          .replace(/\*/g, "")
+          .replace(/\n/g, " ")
+          .trim()
+      );
+    }
+  }
+  flush();
+  return faqs;
+}
+
 // Every "## " heading with a unique anchor id - used to render the headings
 // and to build the table of contents on the post page.
 export function extractHeadings(content: string) {
@@ -85,6 +119,15 @@ export function BlogContent({
     <div className="space-y-5 leading-relaxed text-brand-ink/85">
       {blocks.map((block, i) => {
         const lines = block.split("\n");
+
+        if (block.startsWith("> ")) {
+          const text = lines.map((l) => l.replace(/^>\s?/, "")).join(" ");
+          return (
+            <aside key={i} className="rounded-xl border-l-4 border-brand-gold bg-brand-cream px-5 py-4 text-brand-ink">
+              {renderInline(text)}
+            </aside>
+          );
+        }
 
         if (lines.every((l) => /^[-*] /.test(l))) {
           return (

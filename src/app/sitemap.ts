@@ -35,9 +35,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...SCORE_RULES.map((rule) => calculatorPath(rule.slug)),
   ];
 
+  // No lastModified for the fixed pages: claiming "just now" on every request
+  // teaches crawlers to ignore the date. Articles below carry their real date.
   const pages: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${BASE_URL}${route}`,
-    lastModified: new Date(),
     changeFrequency: route === "" || route === "/tests" || route === "/blog" ? "weekly" : "monthly",
     priority: route === "" ? 1 : 0.8,
   }));

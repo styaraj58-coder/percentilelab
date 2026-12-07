@@ -309,9 +309,9 @@ export const exams: ExamInfo[] = [
       "K J Somaiya Institute of Management, Mumbai",
     ],
     tentativeDates: [
-      { label: "Test windows", window: "Runs ~6 times a year - roughly Feb, Apr, May, Jul, Sep, Dec" },
-      { label: "Registration", window: "Closes ~1–2 weeks before each test window" },
-      { label: "Result", window: "~1–2 weeks after each test window" },
+      { label: "Test windows", window: "Held several times a year (reported 2027 sessions: February, May, June and August) - dates are not confirmed, check atmaaims.com" },
+      { label: "Registration", window: "Opens before each session - check atmaaims.com" },
+      { label: "Result", window: "A few weeks after each session" },
     ],
   },
   {

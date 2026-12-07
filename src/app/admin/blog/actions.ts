@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { auth } from "@/auth";
+import { pingIndexNow } from "@/lib/indexnow";
 import { prisma } from "@/lib/prisma";
 
 async function requireAdmin() {
@@ -81,11 +82,13 @@ export async function createPost(input: PostInput) {
   const data = clean(input);
   const slug = await uniqueSlug(data.title);
 
-  await prisma.blogPost.create({
+  const post = await prisma.blogPost.create({
     data: { ...data, slug, createdById: admin.id },
   });
 
   revalidateBlog(slug);
+  // Tell Bing about a newly published article straight away.
+  if (post.published) await pingIndexNow([`/blog/${slug}`, "/blog"]);
 }
 
 export async function updatePost(id: string, input: PostInput) {
@@ -95,6 +98,7 @@ export async function updatePost(id: string, input: PostInput) {
   const post = await prisma.blogPost.update({ where: { id }, data });
 
   revalidateBlog(post.slug);
+  if (post.published) await pingIndexNow([`/blog/${post.slug}`]);
 }
 
 export async function setPostPublished(id: string, published: boolean) {
@@ -103,6 +107,7 @@ export async function setPostPublished(id: string, published: boolean) {
   const post = await prisma.blogPost.update({ where: { id }, data: { published } });
 
   revalidateBlog(post.slug);
+  if (published) await pingIndexNow([`/blog/${post.slug}`, "/blog"]);
 }
 
 export async function deletePost(id: string) {
