@@ -29,7 +29,7 @@ const approach = [
 
 function EducatorCard({ person }: { person: Educator }) {
   return (
-    <div className="flex items-start gap-4 rounded-2xl border border-black/10 bg-white p-6">
+    <div className="flex flex-col items-start gap-4 rounded-2xl border border-black/10 bg-white p-6 sm:flex-row">
       {person.photo ? (
         <Image
           src={person.photo}
@@ -46,13 +46,17 @@ function EducatorCard({ person }: { person: Educator }) {
       <div>
         <p className="text-lg font-semibold text-brand-navy">{person.name}</p>
         <p className="text-sm text-brand-ink/60">{person.role}</p>
-        <ul className="mt-2 space-y-1 text-sm text-brand-ink/80">
+        {person.bio && <p className="mt-3 text-sm leading-relaxed text-brand-ink/80">{person.bio}</p>}
+        <ul className="mt-3 space-y-1 text-sm text-brand-ink/80">
           {person.credentials.map((c) => (
             <li key={c}>{c}</li>
           ))}
         </ul>
         {person.subjects && person.subjects.length > 0 && (
-          <p className="mt-2 text-xs text-brand-ink/60">Teaches: {person.subjects.join(", ")}</p>
+          <p className="mt-3 text-xs text-brand-ink/60">Teaches: {person.subjects.join(", ")}</p>
+        )}
+        {person.expertise && person.expertise.length > 0 && (
+          <p className="mt-1 text-xs text-brand-ink/60">Areas of expertise: {person.expertise.join(", ")}</p>
         )}
       </div>
     </div>
@@ -63,6 +67,10 @@ export default async function AboutPage() {
   const bank = await getQuestionBankStats();
 
   const quality = [
+    {
+      title: "Every question is double-checked",
+      text: "A team of exam-preparation experts double-checks every question, so the wording, options and answer are verified before students rely on them.",
+    },
     {
       title: "Written solutions, counted in public",
       text: `${bank.explained.toLocaleString("en-IN")} of the ${bank.questions.toLocaleString("en-IN")} published questions (${bank.explainedShare}%) have a written solution. Each exam's test-series page shows its own figure, so you know before you buy.`,
@@ -76,8 +84,8 @@ export default async function AboutPage() {
       text: "The difficulty % next to each question in your review is the share of students who answered it wrongly, so it reflects how the question actually played, not a guess.",
     },
     {
-      title: "Spot a mistake? Tell us",
-      text: `Write to ${SITE_EMAIL} with the test name and question number and we will check it.`,
+      title: "Errors are corrected by hand",
+      text: `If a mistake is found, our team corrects it manually. Spotted one? Write to ${SITE_EMAIL} with the test name and question number and we will check it.`,
     },
   ];
 
@@ -101,7 +109,7 @@ export default async function AboutPage() {
         <h2 id="team-heading" className="text-2xl font-bold text-brand-navy">
           {faculty.length > 0 ? "Founder and faculty" : "Founder"}
         </h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className={`mt-6 grid gap-4 ${faculty.length > 0 ? "md:grid-cols-2" : "max-w-3xl"}`}>
           <EducatorCard person={founder} />
           {faculty.map((person) => (
             <EducatorCard key={person.name} person={person} />

@@ -40,7 +40,7 @@ export async function GET() {
     "",
     "> Percentile Lab (percentilelab.in) is an online test-prep platform for MBA and undergraduate management entrance exams in India: MBA CET (MAH-CET), CAT, MAT, ATMA and UG BMS CET. It offers timed mock tests with percentile, section-wise and time-per-question analysis, free practice questions, score and percentile calculators, live courses and exam guides.",
     "",
-    `Founder: Satya Raj. Contact: ${SITE_EMAIL}, ${SITE_PHONE.replace("+91", "+91 ")}. Exam facts below are checked against the conducting bodies' notices; where a date is not announced, the page says so. Always confirm dates on the official source.`,
+    `Founder: Satya Raj, an aptitude trainer with 5+ years in test preparation (Quantitative Aptitude and Logical Reasoning), a 99+ percentile scorer in MAH MBA CET who has mentored 2,000+ students. A team of exam-preparation experts double-checks every question and any error is corrected manually. Contact: ${SITE_EMAIL}, ${SITE_PHONE.replace("+91", "+91 ")}. Exam facts below are checked against the conducting bodies' notices; where a date is not announced, the page says so. Always confirm dates on the official source.`,
     "",
     "## Exams (patterns, syllabus, dates)",
     "",

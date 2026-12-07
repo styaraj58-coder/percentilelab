@@ -584,7 +584,7 @@ export default async function HomePage() {
             <div>
               <p className="text-lg font-semibold text-brand-navy">{founder.name}</p>
               <p className="text-sm text-brand-ink/60">{founder.role}</p>
-              <p className="mt-1 text-sm font-medium text-brand-ink/80">{founder.credentials.join(" · ")}</p>
+              <p className="mt-1 text-sm font-medium text-brand-ink/80">{founder.credentials.slice(0, 3).join(" · ")}</p>
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">

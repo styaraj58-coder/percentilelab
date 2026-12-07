@@ -79,7 +79,20 @@ export default function RootLayout({
                 email: SITE_EMAIL,
                 telephone: SITE_PHONE,
                 sameAs: [SITE_INSTAGRAM, SITE_LINKEDIN],
-                founder: { "@type": "Person", name: "Satya Raj" },
+                founder: {
+                  "@type": "Person",
+                  name: "Satya Raj",
+                  url: `${SITE_URL}/about`,
+                  jobTitle: "Founder, Product Manager and Aptitude Trainer",
+                  description:
+                    "Education professional with 5+ years in test preparation, specialising in Quantitative Aptitude and Logical Reasoning. 99+ percentile in MAH MBA CET; has mentored 2,000+ students.",
+                  knowsAbout: [
+                    "MAH MBA CET preparation",
+                    "Quantitative Aptitude",
+                    "Logical Reasoning",
+                    "Competitive exam strategy",
+                  ],
+                },
               },
               {
                 "@type": "WebSite",
