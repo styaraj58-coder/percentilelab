@@ -6,7 +6,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/student", "/exam", "/post-login"],
+        // "/exam/" with the slash: the live test screen is /exam/<attempt>. Without
+        // it the rule is a prefix match and also blocks every /exams/... page.
+        disallow: ["/admin", "/student", "/exam/", "/post-login"],
       },
     ],
     sitemap: "https://www.percentilelab.in/sitemap.xml",
