@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { EnrolCta } from "@/components/enrol-cta";
 import { EnquireNow } from "@/components/enquire-now";
+import { JoinBatchButton } from "@/components/join-batch-button";
 import { JsonLd } from "@/components/json-ld";
 import { clipDescription } from "@/lib/seo";
 import { examDisplayName, exams } from "@/lib/exam-data";
-import { courseDetailLabels, courseDetails, courseIncludes, coursePrices, formatPrice, REFUND_DAYS } from "@/lib/plans";
+import { courseDetailLabels, courseDetails, courseIncludes, coursePrices, courseRegularPrices, formatPrice, REFUND_DAYS } from "@/lib/plans";
 import { EXAM_TARGET_EXAM, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getPublishedTests, summariseTests } from "@/lib/tests-data";
 
@@ -46,9 +47,14 @@ export default async function CourseDetailPage({ params }: Props) {
     ? exam.tentativeDates.filter((d) => /exam day/i.test(d.label))
     : [];
 
+  // No start date yet: show a "Join batch" button (opens the enquiry form)
+  // in place of "Batch starts: Coming soon".
+  const batchOpen = !details?.batchStart || /coming soon/i.test(details.batchStart);
+  const regularPrice = courseRegularPrices[exam.slug];
+
   const facts = [
     ...courseDetailLabels
-      .filter(({ key }) => details?.[key])
+      .filter(({ key }) => details?.[key] && !(key === "batchStart" && batchOpen))
       .map(({ key, label }) => ({ label, value: details![key]! })),
     ...(examDates.length
       ? [{ label: `${exam.shortName} exam dates`, value: examDates.map((d) => d.window).join(" and ") }]
@@ -109,6 +115,18 @@ export default async function CourseDetailPage({ params }: Props) {
           </p>
 
           <dl className="mt-8 grid gap-3 sm:grid-cols-2">
+            {batchOpen && (
+              <div className="flex flex-col justify-between gap-3 rounded-xl border border-brand-gold bg-brand-cream px-4 py-3">
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-brand-gold">Next batch</dt>
+                  <dd className="mt-1 text-sm font-semibold text-brand-navy">Seats are open. Leave your details and we will call you.</dd>
+                </div>
+                <JoinBatchButton
+                  courseName={`${name} course`}
+                  className="self-start rounded-md bg-brand-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-light"
+                />
+              </div>
+            )}
             {facts.map((fact) => (
               <div key={fact.label} className="rounded-xl border border-brand-navy/10 bg-white px-4 py-3">
                 <dt className="text-xs font-semibold uppercase tracking-wide text-brand-gold">{fact.label}</dt>
@@ -122,8 +140,13 @@ export default async function CourseDetailPage({ params }: Props) {
           <p className="text-xs font-semibold uppercase tracking-wide text-brand-gold">Course fee</p>
           {price != null ? (
             <>
-              <p className="mt-2 text-4xl font-bold text-brand-gold">{formatPrice(price)}</p>
-              <p className="mt-1 text-xs text-white/60">Total payable</p>
+              <p className="mt-2 text-4xl font-bold text-brand-gold">
+                {formatPrice(price)}
+                {regularPrice != null && regularPrice > price && (
+                  <span className="ml-2 text-lg font-medium text-white/50 line-through">{formatPrice(regularPrice)}</span>
+                )}
+              </p>
+              <p className="mt-1 text-xs text-white/60">{regularPrice != null && regularPrice > price ? "Offer price, total payable" : "Total payable"}</p>
               <div className="mt-6">
                 <EnrolCta
                   plan="course"

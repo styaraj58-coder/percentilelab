@@ -4,7 +4,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { Testimonials } from "@/components/testimonials";
 import { exams } from "@/lib/exam-data";
-import { courseIncludes, coursePrices, formatPrice, freeAccountFeatures, testSeries } from "@/lib/plans";
+import { courseIncludes, coursePrices, courseRegularPrices, formatPrice, freeAccountFeatures, testSeries } from "@/lib/plans";
 import { EXAM_TARGET_EXAM } from "@/lib/site";
 import { getPublishedTests } from "@/lib/tests-data";
 import { getTestimonials } from "@/lib/testimonials-data";
@@ -129,6 +129,11 @@ export default async function CoursesPage() {
             {coursePrices[exam.slug] != null ? (
               <p className="mt-4 text-3xl font-bold text-brand-navy">
                 {formatPrice(coursePrices[exam.slug])}
+                {courseRegularPrices[exam.slug] != null && (
+                  <span className="ml-2 text-base font-medium text-brand-ink/40 line-through">
+                    {formatPrice(courseRegularPrices[exam.slug])}
+                  </span>
+                )}
               </p>
             ) : (
               <div className="mt-4">

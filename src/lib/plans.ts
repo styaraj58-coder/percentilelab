@@ -3,11 +3,17 @@
 // Course price in rupees per exam slug (see exam-data.ts). null = not
 // available yet, shown as "N/A".
 export const coursePrices: Record<string, number | null> = {
-  "mah-cet": 4999,
+  "mah-cet": 1999,
   cat: 14999,
   mat: 1999,
   atma: 1999,
   "ug-bms-cet": 4999,
+};
+
+// Regular price of a course that is currently on offer. Shown crossed out
+// next to the offer price in coursePrices. Remove the entry when the offer ends.
+export const courseRegularPrices: Record<string, number> = {
+  "mah-cet": 4999,
 };
 
 // What every exam's preparation course includes.
