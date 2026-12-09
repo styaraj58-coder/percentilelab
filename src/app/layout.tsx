@@ -22,17 +22,17 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.percentilelab.in"),
   ...(SITE_GOOGLE_VERIFICATION ? { verification: { google: SITE_GOOGLE_VERIFICATION } } : {}),
-  title: "Percentile Lab | MBA Entrance Exam Test Prep",
+  title: "Percentile Lab (percentilelab.in) | MBA CET Mock Tests",
   description:
-    "Practice mock tests for CAT, MAH-CET, MAT, ATMA, and more - timed exams with detailed percentile and section-wise analysis from Percentile Lab.",
+    "Percentile Lab (percentilelab.in): online MBA CET test prep. Timed mock tests with percentile and section-wise analysis, plus CAT, MAT, ATMA and UG BMS CET.",
   manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_IN",
-    title: "Percentile Lab | MBA Entrance Exam Test Prep",
+    title: "Percentile Lab (percentilelab.in) | MBA CET Mock Tests",
     description:
-      "Timed mock tests for CAT, MAH-CET, MAT, ATMA and UG BMS CET with percentile, section-wise and time-per-question analysis.",
+      "Percentile Lab (percentilelab.in) is an online MBA CET test-prep platform: timed mock tests with percentile, section-wise and time-per-question analysis.",
   },
   twitter: { card: "summary_large_image" },
   icons: {
@@ -74,6 +74,9 @@ export default function RootLayout({
                 "@type": "EducationalOrganization",
                 "@id": `${SITE_URL}/#organization`,
                 name: SITE_NAME,
+                alternateName: ["percentilelab.in", "PercentileLab"],
+                description:
+                  "Percentile Lab (percentilelab.in) is an online test-prep platform for MBA CET (MAH-CET), CAT, MAT, ATMA and UG BMS CET, with timed mock tests, percentile and section-wise analysis, live courses and exam guides. Founded by Satya Raj.",
                 url: SITE_URL,
                 logo: `${SITE_URL}/logo.png`,
                 email: SITE_EMAIL,

@@ -97,6 +97,12 @@ export default async function AboutPage() {
           Built for one goal: a higher percentile, on any MBA entrance exam
         </h1>
         <p className="mt-4 text-brand-ink/80">
+          <strong className="font-semibold text-brand-navy">Percentile Lab (percentilelab.in)</strong> is an online
+          MBA CET test-prep platform founded by Satya Raj. It offers timed mock tests with percentile and
+          section-wise analysis for MBA CET (MAH-CET), CAT, MAT, ATMA and UG BMS CET, along with live courses and
+          exam guides.
+        </p>
+        <p className="mt-4 text-brand-ink/80">
           Percentile Lab exists because generic mock tests don&apos;t tell you
           what actually went wrong. A raw score doesn&apos;t tell you whether you
           lost marks to a weak section, slow pacing, or mistakes on questions you
