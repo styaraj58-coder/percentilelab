@@ -4,7 +4,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { Testimonials } from "@/components/testimonials";
 import { exams } from "@/lib/exam-data";
-import { courseIncludes, coursePrices, courseRegularPrices, formatPrice, freeAccountFeatures, testSeries } from "@/lib/plans";
+import { courseIncludesFor, coursePrices, courseRegularPrices, formatPrice, freeAccountFeatures, testSeries } from "@/lib/plans";
 import { EXAM_TARGET_EXAM } from "@/lib/site";
 import { getPublishedTests } from "@/lib/tests-data";
 import { getTestimonials } from "@/lib/testimonials-data";
@@ -146,7 +146,7 @@ export default async function CoursesPage() {
               What you get
             </p>
             <ul className="mt-3 space-y-2 text-sm">
-              {courseIncludes.map((item) => (
+              {courseIncludesFor(exam.slug).map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <span className="text-brand-gold">✓</span>
                   <span className="text-brand-ink/80">{item}</span>

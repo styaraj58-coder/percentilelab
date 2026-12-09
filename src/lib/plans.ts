@@ -24,6 +24,16 @@ export const courseIncludes = [
   "Percentile and section-wise analysis",
 ];
 
+// Extras that only some exams' courses include. Add an exam here only once the
+// material exists for it.
+export const courseExtraIncludes: Record<string, string[]> = {
+  "mah-cet": ["Notes for every topic"],
+};
+
+export function courseIncludesFor(examSlug: string) {
+  return [...courseIncludes, ...(courseExtraIncludes[examSlug] ?? [])];
+}
+
 // Batch facts shown on each course page. Only the fields that are filled in
 // are shown, so leave a field out until it is confirmed rather than guessing.
 export type CourseDetails = {

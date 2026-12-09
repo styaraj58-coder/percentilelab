@@ -9,7 +9,7 @@ import { JoinBatchButton } from "@/components/join-batch-button";
 import { JsonLd } from "@/components/json-ld";
 import { clipDescription } from "@/lib/seo";
 import { examDisplayName, exams } from "@/lib/exam-data";
-import { courseDetailLabels, courseDetails, courseIncludes, coursePrices, courseRegularPrices, formatPrice, REFUND_DAYS } from "@/lib/plans";
+import { courseDetailLabels, courseDetails, courseIncludesFor, coursePrices, courseRegularPrices, formatPrice, REFUND_DAYS } from "@/lib/plans";
 import { EXAM_TARGET_EXAM, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getPublishedTests, summariseTests } from "@/lib/tests-data";
 
@@ -170,7 +170,7 @@ export default async function CourseDetailPage({ params }: Props) {
         <section>
           <h2 className="text-xl font-bold text-brand-navy">What is included</h2>
           <ul className="mt-4 space-y-2 text-sm">
-            {courseIncludes.map((item) => (
+            {courseIncludesFor(exam.slug).map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <span className="text-brand-gold">✓</span>
                 <span className="text-brand-ink/80">{item}</span>
