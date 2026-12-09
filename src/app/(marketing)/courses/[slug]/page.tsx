@@ -118,8 +118,14 @@ export default async function CourseDetailPage({ params }: Props) {
             {batchOpen && (
               <div className="flex flex-col justify-between gap-3 rounded-xl border border-brand-gold bg-brand-cream px-4 py-3">
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-brand-gold">Next batch</dt>
-                  <dd className="mt-1 text-sm font-semibold text-brand-navy">Seats are open. Leave your details and we will call you.</dd>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-brand-gold">
+                    {details?.batchRunning ? "Batches running now" : "Next batch"}
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-brand-navy">
+                    {details?.batchRunning
+                      ? "Live batches are on right now. Leave your details and our team will call you with the schedule and how to join."
+                      : "Seats are open. Leave your details and we will call you."}
+                  </dd>
                 </div>
                 <JoinBatchButton
                   courseName={`${name} course`}
@@ -187,7 +193,7 @@ export default async function CourseDetailPage({ params }: Props) {
               {summary.fullLength} full-length {summary.fullLength === 1 ? "mock" : "mocks"}
               {summary.sectional > 0 && `, ${summary.sectional} sectional ${summary.sectional === 1 ? "test" : "tests"}`}
               {summary.diagnostic > 0 && ` and ${summary.diagnostic} diagnostic ${summary.diagnostic === 1 ? "test" : "tests"}`}
-              . The rest of the mocks listed under &ldquo;What is included&rdquo; are added during the course.
+              .
             </p>
           ) : (
             <p className="mt-4 text-sm text-brand-ink/75">

@@ -38,6 +38,8 @@ export function courseIncludesFor(examSlug: string) {
 // are shown, so leave a field out until it is confirmed rather than guessing.
 export type CourseDetails = {
   batchStart: string;
+  // True while live batches for this exam are already in progress.
+  batchRunning?: boolean;
   timetable?: string;
   language?: string;
   faculty?: string;
@@ -47,7 +49,7 @@ export type CourseDetails = {
 };
 
 export const courseDetails: Record<string, CourseDetails> = {
-  "mah-cet": { batchStart: "Coming soon" },
+  "mah-cet": { batchStart: "Coming soon", batchRunning: true },
   cat: { batchStart: "Coming soon" },
   mat: { batchStart: "Coming soon" },
   atma: { batchStart: "Coming soon" },
