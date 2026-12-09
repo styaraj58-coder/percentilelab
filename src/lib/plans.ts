@@ -40,6 +40,8 @@ export type CourseDetails = {
   batchStart: string;
   // True while live batches for this exam are already in progress.
   batchRunning?: boolean;
+  // True when free demo lectures are offered before enrolling.
+  demoLecture?: boolean;
   timetable?: string;
   language?: string;
   faculty?: string;
@@ -49,7 +51,7 @@ export type CourseDetails = {
 };
 
 export const courseDetails: Record<string, CourseDetails> = {
-  "mah-cet": { batchStart: "Coming soon", batchRunning: true },
+  "mah-cet": { batchStart: "14 December 2026", batchRunning: true, demoLecture: true },
   cat: { batchStart: "Coming soon" },
   mat: { batchStart: "Coming soon" },
   atma: { batchStart: "Coming soon" },
@@ -57,7 +59,7 @@ export const courseDetails: Record<string, CourseDetails> = {
 };
 
 export const courseDetailLabels: { key: keyof CourseDetails; label: string }[] = [
-  { key: "batchStart", label: "Batch starts" },
+  { key: "batchStart", label: "Next batch starts" },
   { key: "timetable", label: "Weekly timetable" },
   { key: "language", label: "Teaching language" },
   { key: "faculty", label: "Faculty" },

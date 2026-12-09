@@ -115,7 +115,7 @@ export default async function CourseDetailPage({ params }: Props) {
           </p>
 
           <dl className="mt-8 grid gap-3 sm:grid-cols-2">
-            {batchOpen && (
+            {(batchOpen || details?.batchRunning) && (
               <div className="flex flex-col justify-between gap-3 rounded-xl border border-brand-gold bg-brand-cream px-4 py-3">
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wide text-brand-gold">
@@ -140,6 +140,22 @@ export default async function CourseDetailPage({ params }: Props) {
               </div>
             ))}
           </dl>
+
+          {details?.demoLecture && (
+            <div className="mt-6 rounded-xl border border-brand-navy/10 bg-white px-5 py-4">
+              <h2 className="text-lg font-bold text-brand-navy">Free demo lectures</h2>
+              <p className="mt-1 text-sm text-brand-ink/75">
+                Not sure yet? Attend a free demo lecture before you pay anything. Request a slot and our team will
+                send you the date and how to join.
+              </p>
+              <JoinBatchButton
+                courseName={`${name} course`}
+                label="Book a free demo lecture"
+                message={`I want to book a free demo lecture for the ${name} course.`}
+                className="mt-3 rounded-md bg-brand-gold px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-gold-light"
+              />
+            </div>
+          )}
         </div>
 
         <aside className="rounded-2xl border border-brand-gold bg-brand-navy p-6 text-white">
