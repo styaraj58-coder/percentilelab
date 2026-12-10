@@ -1,8 +1,11 @@
-// Management colleges in Maharashtra that admit through MAH MBA CET, shown on
-// /colleges. Fees marked "fra" are the Fees Regulating Authority's approved
-// tuition plus development fee for one year; "college" ones come from the
-// college's own website. Cutoffs are left out until they can be taken from the
-// CET Cell's official lists. Update the figures and the date below every year.
+// Management colleges in Maharashtra shown on /colleges. MMS and MBA courses
+// admit through MAH MBA CET: fees marked "fra" are the Fees Regulating
+// Authority's approved tuition plus development fee for one year, "college"
+// ones come from the college's own website. PGDM courses run their own
+// admissions: their fee is the total the institute publishes for the whole
+// course, and "exams" is the list on its website. Cutoffs are left out until
+// they can be taken from the CET Cell's official lists. Update the figures and
+// the date below every year.
 export const COLLEGE_DATA_CHECKED = "10 December 2026";
 
 export const FEE_REGULATOR_URL = "https://ay26-27.mahafraportal.org/ssi_prp_25/outer.php?q=fee_search_report";
@@ -11,15 +14,20 @@ export type College = {
   name: string;
   city: string;
   area?: string;
-  degree: "MMS" | "MBA";
+  degree: "MMS" | "MBA" | "PGDM";
   type: "Government" | "Private";
-  // Rupees for one year; null when no reliable figure was found.
+  // Rupees for one year, or for the whole course when feeIsTotal is set; null
+  // when no reliable figure was found.
   fee: number | null;
+  feeIsTotal?: boolean;
   feePeriodUnknown?: boolean;
+  // Academic year of a yearly fee, or the batch of a course total.
   feeYear?: string;
   feeSource?: "fra" | "college";
   note?: string;
   website?: string;
+  // PGDM only: entrance exams the institute says it accepts.
+  exams?: string[];
 };
 
 export const colleges: College[] = [
@@ -40,7 +48,6 @@ export const colleges: College[] = [
   { name: "SASMIRA Institute of Management Studies & Research", city: "Mumbai", degree: "MMS", type: "Private", fee: 193000, feeYear: "2026-27", feeSource: "fra", website: "https://simsr.edu.in" },
   { name: "Rizvi Institute of Management Studies & Research", city: "Mumbai", degree: "MMS", type: "Private", fee: 191000, feeYear: "2026-27", feeSource: "fra" },
   { name: "Lala Lajpatrai Institute of Management", city: "Mumbai", degree: "MMS", type: "Private", fee: 189000, feeYear: "2026-27", feeSource: "fra" },
-  { name: "N. L. Dalmia Institute of Management Studies", city: "Thane", area: "Mira Road", degree: "MMS", type: "Private", fee: null },
   { name: "SIES College of Management Studies", city: "Navi Mumbai", degree: "MMS", type: "Private", fee: 235000, feeYear: "2026-27", feeSource: "fra", note: "The college's own 2025-26 disclosure shows ₹2,48,000. Confirm before applying.", website: "https://siescoms.edu.in" },
   { name: "Fr. C. Rodrigues Institute of Management Studies", city: "Navi Mumbai", degree: "MMS", type: "Private", fee: 245000, feeYear: "2026-27", feeSource: "fra" },
   { name: "Pillai Institute of Management Studies & Research", city: "Navi Mumbai", degree: "MMS", type: "Private", fee: 203500, feeYear: "2026-27", feeSource: "fra" },
@@ -64,10 +71,24 @@ export const colleges: College[] = [
   { name: "Datta Meghe Institute of Management Studies", city: "Nagpur", degree: "MBA", type: "Private", fee: 137500, feeYear: "2026-27", feeSource: "fra" },
   { name: "Tirpude Institute of Management Education", city: "Nagpur", degree: "MBA", type: "Private", fee: 120000, feeYear: "2026-27", feeSource: "fra" },
   { name: "G. H. Raisoni Institute of Engineering & Technology", city: "Nagpur", degree: "MBA", type: "Private", fee: 115000, feeYear: "2026-27", feeSource: "fra" },
+  // PGDM
+  { name: "Welingkar Institute of Management", city: "Mumbai", degree: "PGDM", type: "Private", fee: 1500000, feeIsTotal: true, feeSource: "college", note: "The college quotes ₹7,50,000 a year in one place and ₹7,00,000 in another. The higher figure is used here.", website: "https://www.welingkar.org", exams: ["CAT", "XAT", "CMAT", "ATMA", "GMAT"] },
+  { name: "MET Institute of PGDM", city: "Mumbai", degree: "PGDM", type: "Private", fee: 1206000, feeIsTotal: true, feeSource: "college", note: "The college's page does not say which batch this fee is for.", website: "https://www.met.edu", exams: ["CAT", "XAT", "CMAT", "ATMA", "GMAT", "MAT", "MBA CET"] },
+  { name: "SIES School of Business Studies", city: "Navi Mumbai", degree: "PGDM", type: "Private", fee: 1000000, feeIsTotal: true, feeYear: "2026-28", feeSource: "college", website: "https://siessbs.edu.in", exams: ["CAT", "XAT", "CMAT", "ATMA", "MAT", "MBA CET"] },
+  { name: "N. L. Dalmia Institute of Management Studies", city: "Thane", area: "Mira Road", degree: "PGDM", type: "Private", fee: 1650000, feeIsTotal: true, feeYear: "2027-29", feeSource: "college", website: "https://www.nldalmia.in", exams: ["CAT", "XAT", "CMAT", "GMAT", "CUET-PG", "MBA CET"] },
+  { name: "Institute of Management Development & Research (IMDR)", city: "Pune", degree: "PGDM", type: "Private", fee: 600000, feeIsTotal: true, feeYear: "2026-28", feeSource: "college", website: "https://www.imdr.edu", exams: ["CAT", "XAT", "CMAT", "ATMA", "MAT", "MBA CET"] },
+  { name: "Lexicon MILE", city: "Pune", degree: "PGDM", type: "Private", fee: 695000, feeIsTotal: true, feeYear: "2027-29", feeSource: "college", note: "Plus taxes. Hostel and mess are extra.", website: "https://lexiconmile.com", exams: ["CAT", "XAT", "CMAT", "ATMA", "GMAT", "MAT", "MBA CET"] },
+  { name: "IMT Nagpur", city: "Nagpur", degree: "PGDM", type: "Private", fee: 1600000, feeIsTotal: true, feeYear: "2027-29", feeSource: "college", note: "Includes on-campus hostel and food.", website: "https://www.imtnagpur.ac.in", exams: ["CAT", "XAT", "CMAT", "GMAT"] },
 ];
 
 // The usual two-year total, used for the budget filter. Null when the fee is
 // missing or we do not know what period it covers.
 export function twoYearFee(college: College) {
-  return college.fee === null || college.feePeriodUnknown ? null : college.fee * 2;
+  if (college.fee === null || college.feePeriodUnknown) return null;
+  return college.feeIsTotal ? college.fee : college.fee * 2;
+}
+
+// MMS and MBA seats are filled through the CET; a PGDM institute chooses.
+export function takesMbaCet(college: College) {
+  return college.degree !== "PGDM" || (college.exams?.includes("MBA CET") ?? false);
 }

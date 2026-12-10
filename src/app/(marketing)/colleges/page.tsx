@@ -7,9 +7,9 @@ import { COLLEGE_DATA_CHECKED, FEE_REGULATOR_URL, colleges } from "@/lib/college
 import { CollegeExplorer } from "./college-explorer";
 
 export const metadata: Metadata = {
-  title: "MBA CET Colleges in Maharashtra with Fees | Percentile Lab",
+  title: "MBA & PGDM Colleges in Maharashtra: Fees | Percentile Lab",
   description:
-    "Compare MMS and MBA colleges that take MBA CET scores in Mumbai, Pune, Navi Mumbai, Thane, Nashik and Nagpur. Filter by city, budget and degree.",
+    "Compare fees of MMS, MBA and PGDM colleges in Mumbai, Pune, Navi Mumbai, Thane, Nashik and Nagpur. Filter by city, budget, degree and MBA CET.",
   alternates: { canonical: "/colleges" },
 };
 
@@ -20,10 +20,10 @@ export default function CollegesPage() {
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <EnquireNow />
       <p className="text-xs font-semibold uppercase tracking-wide text-brand-gold">Colleges</p>
-      <h1 className="mt-2 text-3xl font-bold text-brand-navy sm:text-4xl">MBA CET colleges in Maharashtra</h1>
+      <h1 className="mt-2 text-3xl font-bold text-brand-navy sm:text-4xl">MBA, MMS and PGDM colleges in Maharashtra</h1>
       <p className="mt-3 max-w-2xl text-brand-ink/70">
-        Compare fees for {colleges.length} MMS and MBA colleges that admit through MBA CET. Filter by city, budget,
-        degree and type. This is a selection, not a ranking.
+        Compare fees for {colleges.length} courses. MMS and MBA seats are filled through MBA CET; PGDM institutes run
+        their own admissions, and each one lists the exams it accepts. This is a selection, not a ranking.
       </p>
 
       <CollegeExplorer />
@@ -32,14 +32,21 @@ export default function CollegesPage() {
         <h2 className="font-semibold text-brand-navy">About these figures</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5">
           <li>
-            Private college fees are the tuition and development fee approved by the{" "}
+            MMS and MBA fees of private colleges are the tuition and development fee approved by the{" "}
             <a href={FEE_REGULATOR_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
               Fees Regulating Authority, Maharashtra
             </a>
             , for one year.
           </li>
-          <li>The two-year total is the yearly fee doubled. Exam, university, hostel and other charges are extra.</li>
-          <li>Reserved categories may pay less. Fees can be revised, so confirm with the college before paying.</li>
+          <li>
+            For MMS and MBA, the two-year total is the yearly fee doubled. Exam, university, hostel and other charges are
+            extra, and reserved categories may pay less.
+          </li>
+          <li>
+            PGDM fees are the course total published by the institute, added up where it is given year by year. What it
+            covers differs, and so does the exam year accepted.
+          </li>
+          <li>Fees can be revised, so confirm with the college before paying.</li>
           <li>Last checked on {COLLEGE_DATA_CHECKED}.</li>
           <li>
             Wondering about cutoffs? Read{" "}

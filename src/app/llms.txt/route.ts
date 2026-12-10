@@ -59,7 +59,7 @@ export async function GET() {
     "",
     "## Colleges",
     "",
-    `- [MBA CET colleges in Maharashtra with fees](${SITE_URL}/colleges): MMS and MBA colleges by city, budget and type.`,
+    `- [MBA, MMS and PGDM colleges in Maharashtra with fees](${SITE_URL}/colleges): by city, budget, degree and whether MBA CET is accepted.`,
     "",
     "## Mock tests and courses",
     "",
