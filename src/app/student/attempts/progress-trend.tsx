@@ -2,7 +2,15 @@ export type TrendPoint = { label: string; date: Date; percent: number };
 
 // Score % across a student's submitted attempts, oldest to newest. Hidden
 // until there are at least two attempts, since one point shows no trend.
-export function ProgressTrend({ points }: { points: TrendPoint[] }) {
+export function ProgressTrend({
+  points,
+  title = "Your progress",
+  description,
+}: {
+  points: TrendPoint[];
+  title?: string;
+  description?: string;
+}) {
   if (points.length < 2) return null;
 
   const W = 480;
@@ -25,9 +33,9 @@ export function ProgressTrend({ points }: { points: TrendPoint[] }) {
     <section className="mt-8 rounded-xl border border-black/5 bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-brand-navy">Your progress</h2>
+          <h2 className="text-lg font-semibold text-brand-navy">{title}</h2>
           <p className="mt-0.5 text-sm text-brand-ink/60">
-            Score % across your {points.length} submitted attempts, oldest to newest.
+            {description ?? `Score % across your ${points.length} submitted attempts, oldest to newest.`}
           </p>
         </div>
         <dl className="flex gap-6 text-center">

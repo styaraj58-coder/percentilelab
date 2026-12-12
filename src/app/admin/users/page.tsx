@@ -179,7 +179,14 @@ export default async function AdminUsersPage({
                   return (
                     <tr key={s.id} className="block px-4 py-4 align-top lg:table-row lg:px-0 lg:py-0">
                       <td className="block px-0 py-1 lg:table-cell lg:px-3 lg:py-3">
-                        <p className="text-base font-medium text-brand-ink lg:text-sm">{s.name}</p>
+                        <p className="text-base font-medium lg:text-sm">
+                          <Link
+                            href={`/admin/users/${s.id}`}
+                            className="text-brand-navy underline decoration-brand-gold underline-offset-2 hover:text-brand-gold"
+                          >
+                            {s.name}
+                          </Link>
+                        </p>
                         <a
                           href={`mailto:${s.email}`}
                           className="text-xs text-brand-ink/60 hover:text-brand-navy hover:underline"
@@ -288,7 +295,7 @@ export default async function AdminUsersPage({
       )}
 
       <p className="mt-4 text-xs text-brand-ink/50">
-        &quot;Tests&quot; shows submitted / started. Times are shown in IST.
+        &quot;Tests&quot; shows submitted / started. Click a name to see that student&apos;s report. Times are shown in IST.
       </p>
 
       <section className="mt-10">
