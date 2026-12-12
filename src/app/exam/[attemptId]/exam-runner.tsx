@@ -135,8 +135,12 @@ export function ExamRunner({ data }: { data: ExamData }) {
   );
   const [confirmingSubmit, setConfirmingSubmit] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [confirmingBack, setConfirmingBack] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  // True while our extra history entry is on top (see the Back effect below).
+  const backGuardRef = useRef(false);
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const submittedRef = useRef(false);
   const activeSinceRef = useRef(Date.now());
   const currentQuestionIdRef = useRef(data.sections[0]?.questions[0]?.id);
@@ -186,6 +190,18 @@ export function ExamRunner({ data }: { data: ExamData }) {
     return undefined;
   }
 
+  // Leaving for the results: first drop the extra history entry, then replace
+  // the test's own, so Back from the results can't return to a finished test.
+  function openResults(url: string) {
+    if (!backGuardRef.current) {
+      router.replace(url);
+      return;
+    }
+    backGuardRef.current = false;
+    window.addEventListener("popstate", () => setTimeout(() => router.replace(url), 0), { once: true });
+    window.history.back();
+  }
+
   function handleSubmit(auto: boolean) {
     if (submittedRef.current) return;
     if (!auto && !confirmingSubmit) {
@@ -193,14 +209,44 @@ export function ExamRunner({ data }: { data: ExamData }) {
       return;
     }
     submittedRef.current = true;
+    setSubmitting(true);
     startTransition(async () => {
       // Wait for the last question's time/answer to actually persist before
       // grading reads it back — otherwise a race could silently drop it.
       await flushTime();
       const { redirectTo } = await submitAttempt(data.attemptId);
-      router.push(redirectTo);
+      openResults(redirectTo);
     });
   }
+
+  // Back during a test means submitting it, after a warning (a stray swipe on a
+  // phone must not end the test). An extra history entry catches the Back press
+  // and is put back each time, so the student stays here until they choose.
+  useEffect(() => {
+    const arm = () => {
+      if (backGuardRef.current || submittedRef.current) return;
+      window.history.pushState({ examGuard: true }, "");
+      backGuardRef.current = true;
+    };
+    const onBack = () => {
+      if (submittedRef.current) return;
+      backGuardRef.current = false;
+      arm();
+      setPaletteOpen(false);
+      setConfirmingBack(true);
+    };
+    // Browsers skip history entries added before the page was ever touched
+    // (e.g. right after a refresh), so in that case arm on the first tap or key.
+    if (navigator.userActivation?.hasBeenActive ?? true) arm();
+    window.addEventListener("pointerdown", arm);
+    window.addEventListener("keydown", arm);
+    window.addEventListener("popstate", onBack);
+    return () => {
+      window.removeEventListener("pointerdown", arm);
+      window.removeEventListener("keydown", arm);
+      window.removeEventListener("popstate", onBack);
+    };
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -352,12 +398,12 @@ export function ExamRunner({ data }: { data: ExamData }) {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  disabled={isPending}
+                  disabled={submitting}
                   onClick={() => handleSubmit(false)}
                   className="min-h-11 whitespace-nowrap rounded-md bg-brand-gold px-3 text-xs font-semibold text-brand-navy hover:bg-brand-gold-light disabled:opacity-50 sm:min-h-0 sm:py-1.5"
                 >
-                  {isPending ? "Submitting..." : "Confirm"}
-                  <span className="hidden sm:inline">{isPending ? "" : " submit"}</span>
+                  {submitting ? "Submitting..." : "Confirm"}
+                  <span className="hidden sm:inline">{submitting ? "" : " submit"}</span>
                 </button>
                 <button
                   type="button"
@@ -644,6 +690,44 @@ export function ExamRunner({ data }: { data: ExamData }) {
           </div>
         </aside>
       </div>
+
+      {confirmingBack && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="back-title"
+            aria-describedby="back-text"
+            className="w-full max-w-sm rounded-xl bg-white p-5 shadow-2xl"
+          >
+            <h2 id="back-title" className="text-lg font-semibold text-brand-navy">
+              Going back will submit your test
+            </h2>
+            <p id="back-text" className="mt-2 text-brand-ink/70">
+              You have answered {totalAnswered} of {totalQuestions} questions. A submitted test can&apos;t be resumed.
+            </p>
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row-reverse">
+              <button
+                type="button"
+                autoFocus
+                disabled={submitting}
+                onClick={() => setConfirmingBack(false)}
+                className="min-h-11 flex-1 rounded-md bg-brand-navy px-4 text-sm font-semibold text-white hover:bg-brand-navy-light disabled:opacity-50"
+              >
+                Continue test
+              </button>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => handleSubmit(true)}
+                className="min-h-11 flex-1 rounded-md border border-black/15 px-4 text-sm font-semibold text-brand-ink/80 hover:bg-black/5 disabled:opacity-50"
+              >
+                {submitting ? "Submitting..." : "Submit test"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Phones: always-reachable actions at the bottom of the screen. */}
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-stretch gap-2 border-t border-black/10 bg-white px-3 pb-[calc(0.625rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] lg:hidden">
