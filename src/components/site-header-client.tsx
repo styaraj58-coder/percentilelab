@@ -45,7 +45,7 @@ export function SiteHeaderClient({
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Logo />
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
           {mainNav.map((item) =>
             item.groups ? (
               <div key={item.href} className="group relative">

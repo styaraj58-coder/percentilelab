@@ -49,6 +49,7 @@ export const mainNav: NavItem[] = [
       },
     ],
   },
+  { href: "/colleges", label: "Colleges" },
   {
     href: "/resources",
     label: "Free Prep",
@@ -59,7 +60,6 @@ export const mainNav: NavItem[] = [
           { href: "/practice-questions", label: "Free practice questions" },
           { href: "/tools/mba-cet-score-calculator", label: "MBA CET score calculator" },
           { href: "/tools/percentile-calculator", label: "Percentile calculator" },
-          { href: "/colleges", label: "MBA and PGDM colleges" },
           { href: "/blog", label: "Preparation articles" },
           { href: "/resources", label: "All free prep" },
         ],
