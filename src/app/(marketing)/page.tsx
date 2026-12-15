@@ -297,7 +297,13 @@ export default async function HomePage() {
             </Reveal>
             <Reveal delay={500}>
               <p className="mt-5 text-sm text-white/70">
-                The 10-question sample needs no signup. Free full tests need a free account.
+                The 10-question sample needs no signup. Free full tests need a free account.{" "}
+                <Link
+                  href="/free-mba-cet-mock-test"
+                  className="font-semibold text-white underline decoration-brand-gold decoration-2 underline-offset-4 hover:text-brand-gold"
+                >
+                  See the free MBA CET mock tests &rarr;
+                </Link>
               </p>
             </Reveal>
           </div>
