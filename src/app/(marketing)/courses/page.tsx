@@ -172,7 +172,14 @@ export default async function CoursesPage() {
           <h2 className="mt-1 text-lg font-semibold">{testSeries.name}</h2>
           <p className="mt-1 text-sm text-white/65">{testSeries.tagline}</p>
 
-          <p className="mt-4 text-3xl font-bold text-brand-gold">{formatPrice(testSeries.price)}</p>
+          <p className="mt-4 text-3xl font-bold text-brand-gold">
+            {formatPrice(testSeries.price)}
+            {testSeries.regularPrice != null && (
+              <span className="ml-2 text-base font-medium text-white/50 line-through">
+                {formatPrice(testSeries.regularPrice)}
+              </span>
+            )}
+          </p>
 
           <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-white/50">
             What you get

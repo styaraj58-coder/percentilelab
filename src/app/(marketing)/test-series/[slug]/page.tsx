@@ -130,7 +130,14 @@ export default async function TestSeriesPage({ params }: Props) {
 
         <aside className="rounded-2xl border border-brand-gold bg-brand-navy p-6 text-white">
           <p className="text-xs font-semibold uppercase tracking-wide text-brand-gold">{testSeries.name}</p>
-          <p className="mt-2 text-4xl font-bold text-brand-gold">{formatPrice(testSeries.price)}</p>
+          <p className="mt-2 text-4xl font-bold text-brand-gold">
+            {formatPrice(testSeries.price)}
+            {testSeries.regularPrice != null && (
+              <span className="ml-2 text-lg font-medium text-white/50 line-through">
+                {formatPrice(testSeries.regularPrice)}
+              </span>
+            )}
+          </p>
           <p className="mt-1 text-xs text-white/60">
             Unlocks every test marked &ldquo;Test series&rdquo; in the list below.
           </p>

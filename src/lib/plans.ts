@@ -72,12 +72,15 @@ export const courseDetailLabels: { key: keyof CourseDetails; label: string }[] =
 
 export const testSeries = {
   name: "Test Series",
-  price: 1999,
+  // Offer price. regularPrice is shown crossed out next to it; remove it (and
+  // set price back to it) when the offer ends.
+  price: 499,
+  regularPrice: 1999 as number | undefined,
   // Shown on the test-series pages once confirmed, e.g. "Till 30 June 2027".
   validity: undefined as string | undefined,
   tagline: "Mock tests and analysis, without the live classes.",
   features: [
-    "Full-length mock tests",
+    "15 full-length mock tests",
     "Sectional tests",
     "Percentile and section-wise analysis",
     "Time-per-question analysis",

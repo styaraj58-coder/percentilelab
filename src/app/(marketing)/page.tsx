@@ -451,6 +451,7 @@ export default async function HomePage() {
             {
               name: testSeries.name,
               price: formatPrice(testSeries.price),
+              regularPrice: testSeries.regularPrice != null ? formatPrice(testSeries.regularPrice) : undefined,
               blurb: testSeries.tagline,
               items: testSeries.features,
               href: "/test-series",
@@ -474,7 +475,12 @@ export default async function HomePage() {
                 }`}
               >
                 <h3 className={`text-lg font-semibold ${plan.featured ? "text-white" : "text-brand-navy"}`}>{plan.name}</h3>
-                <p className="mt-2 text-3xl font-bold text-brand-gold">{plan.price}</p>
+                <p className="mt-2 text-3xl font-bold text-brand-gold">
+                  {plan.price}
+                  {plan.regularPrice && (
+                    <span className="ml-2 text-base font-medium text-brand-ink/40 line-through">{plan.regularPrice}</span>
+                  )}
+                </p>
                 <p className={`mt-2 text-sm ${plan.featured ? "text-white/70" : "text-brand-ink/70"}`}>{plan.blurb}</p>
                 <ul className="mt-5 space-y-2 text-sm">
                   {plan.items.map((item) => (
