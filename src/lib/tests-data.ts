@@ -33,6 +33,20 @@ export function isDiagnosticTest(title: string) {
   return /diagnostic/i.test(title);
 }
 
+// The kinds of test the student dashboard can filter by. Sectional tests are
+// told apart by the subject named in the title.
+export type TestKind = "full" | "quant" | "logical" | "verbal" | "diagnostic" | "other-sectional";
+
+export function testKind(title: string): TestKind {
+  if (isSectionalTest(title)) {
+    if (/quant/i.test(title)) return "quant";
+    if (/logical|reasoning/i.test(title)) return "logical";
+    if (/verbal|english|reading/i.test(title)) return "verbal";
+    return "other-sectional";
+  }
+  return isDiagnosticTest(title) ? "diagnostic" : "full";
+}
+
 export function countTestsByType(tests: { title: string }[]) {
   const sectional = tests.filter((t) => isSectionalTest(t.title)).length;
   const diagnostic = tests.filter((t) => !isSectionalTest(t.title) && isDiagnosticTest(t.title)).length;
