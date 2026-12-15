@@ -72,6 +72,12 @@ export default async function TestsPage() {
         >
           Try 10 free questions
         </Link>
+        <Link
+          href="/free-mba-cet-mock-test"
+          className="rounded-md border border-brand-navy/20 px-6 py-3 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-cream"
+        >
+          Free MBA CET mock tests
+        </Link>
       </div>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2">

@@ -8,6 +8,7 @@ const linkClass = "inline-block py-1 hover:text-brand-gold";
 const prepareLinks = [
   { href: "/courses", label: "Courses" },
   { href: "/test-series", label: "Test series" },
+  { href: "/free-mba-cet-mock-test", label: "Free MBA CET mock tests" },
   { href: "/tests", label: "Mock tests" },
   { href: "/sample-report", label: "Sample report" },
   { href: "/sample-test", label: "10 free questions" },

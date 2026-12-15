@@ -204,6 +204,14 @@ export default async function TestSeriesPage({ params }: Props) {
           >
             {session?.user ? "Open your student portal" : "Create free account"}
           </Link>
+          {exam.slug === "mah-cet" && (
+            <Link
+              href="/free-mba-cet-mock-test"
+              className="rounded-md border border-brand-navy/20 px-6 py-3 text-sm font-semibold text-brand-navy transition-colors hover:bg-white"
+            >
+              See the free MBA CET mock tests
+            </Link>
+          )}
           <Link
             href={`/courses/${exam.slug}`}
             className="rounded-md border border-brand-navy/20 px-6 py-3 text-sm font-semibold text-brand-navy transition-colors hover:bg-white"

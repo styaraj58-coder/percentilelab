@@ -42,6 +42,7 @@ export const mainNav: NavItem[] = [
     groups: [
       {
         links: [
+          { href: "/free-mba-cet-mock-test", label: "Free MBA CET mock tests" },
           { href: "/tests", label: "All mock tests" },
           { href: "/test-series", label: "Test series by exam" },
           { href: "/sample-report", label: "Sample analysis report" },

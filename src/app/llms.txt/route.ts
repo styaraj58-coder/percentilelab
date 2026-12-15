@@ -51,6 +51,7 @@ export async function GET() {
     "",
     "## Free tools and practice",
     "",
+    `- [Free MBA CET mock tests (full-length, diagnostic and sectional, with a free account)](${SITE_URL}/free-mba-cet-mock-test)`,
     `- [10 free sample questions, no signup](${SITE_URL}/sample-test)`,
     `- [Free practice questions with answers](${SITE_URL}/practice-questions)`,
     `- [Sample mock analysis report](${SITE_URL}/sample-report)`,

@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/resources",
     "/sample-test",
     "/tests",
+    "/free-mba-cet-mock-test",
     "/tools/score-calculator",
     "/tools/percentile-calculator",
     ...SCORE_RULES.map((rule) => calculatorPath(rule.slug)),
