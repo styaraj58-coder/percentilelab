@@ -9,7 +9,6 @@ import { JsonLd } from "@/components/json-ld";
 import { clipDescription } from "@/lib/seo";
 import { examDisplayName, exams } from "@/lib/exam-data";
 import { formatPrice, testSeries } from "@/lib/plans";
-import { prisma } from "@/lib/prisma";
 import { EXAM_TARGET_EXAM, SITE_URL } from "@/lib/site";
 import { getPublishedTests, isDiagnosticTest, isSectionalTest, summariseTests } from "@/lib/tests-data";
 
@@ -43,17 +42,9 @@ export default async function TestSeriesPage({ params }: Props) {
 
   const name = examDisplayName(exam);
   const targetExam = EXAM_TARGET_EXAM[exam.slug];
-  const [session, allTests, explained, totalQuestions] = await Promise.all([
-    auth(),
-    getPublishedTests(),
-    prisma.question.count({
-      where: { explanation: { not: null }, NOT: { explanation: "" }, section: { test: { published: true, targetExam } } },
-    }),
-    prisma.question.count({ where: { section: { test: { published: true, targetExam } } } }),
-  ]);
+  const [session, allTests] = await Promise.all([auth(), getPublishedTests()]);
   const tests = allTests.filter((t) => t.targetExam === targetExam).sort(byTitle);
   const summary = summariseTests(allTests, targetExam, exam.pattern);
-  const explainedShare = totalQuestions > 0 ? Math.round((explained / totalQuestions) * 100) : 0;
 
   const groups = [
     { title: "Full-length mocks", items: tests.filter((t) => !isSectionalTest(t.title) && !isDiagnosticTest(t.title)) },
@@ -65,7 +56,6 @@ export default async function TestSeriesPage({ params }: Props) {
     { label: "Full-length mocks", value: String(summary.fullLength) },
     { label: "Sectional tests", value: String(summary.sectional) },
     { label: "Free to start", value: `${summary.free} of ${summary.total}` },
-    { label: "Questions with written solutions", value: totalQuestions > 0 ? `${explainedShare}%` : "-" },
     { label: "Retakes", value: "Unlimited - every attempt keeps its own analysis" },
     ...(testSeries.validity ? [{ label: "Access validity", value: testSeries.validity }] : []),
   ];

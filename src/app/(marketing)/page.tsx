@@ -603,7 +603,7 @@ export default async function HomePage() {
             {[
               {
                 value: bank.explained.toLocaleString("en-IN"),
-                label: "questions with a written solution - and each exam's coverage is published on its test-series page",
+                label: "questions with a written solution to review after every test",
               },
               { value: "Real", label: "difficulty % on every question, from how students actually answered it" },
               { value: "Exam-wise", label: "tests set section by section for each exam, with its own marking scheme" },

@@ -72,8 +72,8 @@ export default async function AboutPage() {
       text: "A team of exam-preparation experts double-checks every question, so the wording, options and answer are verified before students rely on them.",
     },
     {
-      title: "Written solutions, counted in public",
-      text: `${bank.explained.toLocaleString("en-IN")} of the ${bank.questions.toLocaleString("en-IN")} published questions (${bank.explainedShare}%) have a written solution. Each exam's test-series page shows its own figure, so you know before you buy.`,
+      title: "Written solutions",
+      text: `${bank.explained.toLocaleString("en-IN")} published questions have a written solution, so you can see how each one is solved when you review a test.`,
     },
     {
       title: "The free sample only uses solved questions",
