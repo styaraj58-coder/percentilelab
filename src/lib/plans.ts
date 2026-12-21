@@ -53,7 +53,7 @@ export type CourseDetails = {
 };
 
 export const courseDetails: Record<string, CourseDetails> = {
-  "mah-cet": { batchStart: "14 December 2026", batchRunning: true, demoLecture: true },
+  "mah-cet": { batchStart: "28 December 2026", batchRunning: true, demoLecture: true },
   cat: { batchStart: "Coming soon" },
   mat: { batchStart: "Coming soon" },
   atma: { batchStart: "Coming soon" },
