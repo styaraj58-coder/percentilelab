@@ -27,7 +27,7 @@ export const founder: Educator = {
     "Mentored 2,000+ students",
     "PGDM, Marketing & Finance",
   ],
-  subjects: ["Quantitative Aptitude", "Logical Reasoning"],
+  subjects: ["Aptitude Trainer"],
   photo: "/images/satya-raj-headshot.jpg",
   bio: "Satya Raj started Percentile Lab after scoring 99+ percentile in MAH MBA CET. In more than 5 years in test preparation he has taught Quantitative Aptitude and Logical Reasoning and mentored over 2,000 students, and he leads a team of exam-preparation experts who check every question.",
   expertise: [

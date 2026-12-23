@@ -53,7 +53,7 @@ function EducatorCard({ person }: { person: Educator }) {
           ))}
         </ul>
         {person.subjects && person.subjects.length > 0 && (
-          <p className="mt-3 text-xs text-brand-ink/60">Teaches: {person.subjects.join(", ")}</p>
+          <p className="mt-3 text-xs text-brand-ink/60">{person.subjects.join(", ")}</p>
         )}
         {person.expertise && person.expertise.length > 0 && (
           <p className="mt-1 text-xs text-brand-ink/60">Areas of expertise: {person.expertise.join(", ")}</p>
