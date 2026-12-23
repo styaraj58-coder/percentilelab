@@ -123,6 +123,23 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      <section className="mt-14" aria-labelledby="classroom-heading">
+        <h2 id="classroom-heading" className="text-2xl font-bold text-brand-navy">In the classroom</h2>
+        <figure className="mt-6 max-w-3xl">
+          <Image
+            src="/images/aptitude-training-sessions.webp"
+            alt="Aptitude training sessions: trainers teaching students in classrooms and a lecture hall"
+            width={1068}
+            height={1088}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="h-auto w-full rounded-2xl border border-black/10"
+          />
+          <figcaption className="mt-2 text-xs text-brand-ink/60">
+            Aptitude training sessions in college classrooms and lecture halls.
+          </figcaption>
+        </figure>
+      </section>
+
       <section className="mt-14" aria-labelledby="approach-heading">
         <h2 id="approach-heading" className="text-2xl font-bold text-brand-navy">How we teach</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
